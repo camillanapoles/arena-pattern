@@ -119,3 +119,13 @@ adopts both projects pinned (one pin file each), installed by
 state gitignored. Living Docs remains the sole decision memory; GSD owns
 execution workflow state only, under one authority per state directory.
 Tracked by [issue 0002](issues/0002-adopt-gsd-core-and-gsd-pi.md).
+
+## Amendment 3 — 2026-12-29: adopt GSD Path, Atlas, and Browser the same way
+
+[ADR 0004](adr/0004-adopt-gsd-path-atlas-and-browser-pinned-and-bootstrap-installed.md)
+extends the adoption to GSD Path (gated pipeline), GSD Atlas (alpha codebase
+map), and GSD Browser (native automation binary), each pinned single-home
+and installed by the GSD bootstrap. Their generated trees and workflow
+state stay gitignored; Atlas' index is derived data, never a second memory,
+and the bundle remains the sole decision memory. Tracked by
+[issue 0004](issues/0004-adopt-gsd-path-atlas-and-browser-pinned-and-bootstrap-installed.md).

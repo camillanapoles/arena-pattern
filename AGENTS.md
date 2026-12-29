@@ -76,22 +76,24 @@ installed, prefer `living-docs read guide <topic>`; the vendored `rules/` and
 
 ## GSD (execution workflow)
 
-Two more pinned tools — pins `.agents/gsd-core.version` and
-`.agents/gsd-pi.version`, installed by `scripts/bootstrap-gsd.sh`
-(`--dry-run` first; ADR 0003):
+Five pinned tools — pins `.agents/gsd-{core,pi,path,atlas,browser}.version`,
+installed by `scripts/bootstrap-gsd.sh` (`--dry-run` first; ADR 0003/0004):
 
-- **GSD Core** — spec-driven phase-loop framework installed into your
-  runtime by its official installer (default: project-local Claude Code;
-  repeat `--core-runtime` for pi/codex/…). Never copy its source
-  agents/commands raw. Start with `/gsd-new-project` or `/gsd-onboard`.
-- **GSD Pi** — standalone agent binary (`gsd`), prefix-installed by the
-  bootstrap; its project state is database-authoritative.
+- **GSD Core** — phase-loop framework installed into your runtime by its
+  official installer (default project-local Claude Code; repeat
+  `--core-runtime`). Never copy its source agents/commands raw.
+- **GSD Pi** — standalone agent binary (`gsd`); database-authoritative state.
+- **GSD Path** — disk-backed gated pipeline; official installer writes its
+  host skills project-locally (default Claude). State is resumable scratch.
+- **GSD Atlas** — alpha codebase map (CLI + MCP + Skill); `init` registers
+  user-scope, indexing (`build`) needs Node >= 24.16. Derived index only.
+- **GSD Browser** — native CDP automation binary; npm postinstall fetches
+  it (sha256-verified). Wrapper-only installs do nothing — see ADR 0004.
 
 Boundary: this bundle is the decision memory; GSD owns execution workflow
 state only (generated, gitignored). One authority per state directory —
 modeled markdown under GSD Core alone, the database under GSD Pi. Commit
-before switching tools; use the sync/doctor/migrate bridges, never edit
-the same modeled entity in both.
+before switching tools; use the sync/doctor/migrate bridges.
 
 ## Hard rules
 

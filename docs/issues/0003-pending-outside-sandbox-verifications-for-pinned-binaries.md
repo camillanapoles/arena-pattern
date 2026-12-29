@@ -25,6 +25,11 @@ visible instead of rotting as caveats in chat or commit messages.
   local install and run a starter command in a scratch project, on Node 24;
   (4) if GSD Core is ever also installed globally on the machine, confirm
   the expected global-wins-local trigger behaviour consciously.
+- (5) GSD Path live pipeline smoke in a real host session (idea to the
+  first gate), and GSD Atlas indexing activation (build plus one answered
+  question) on a host with Node >= 24.16;
+- (6) GSD Browser skill-pack/MCP registration and one real automation run
+  against a reachable Chrome/Chromium.
 - Explicitly kept out: changing any pin (that is its own change); provider
   credentials or paid sessions beyond a minimal smoke.
 
@@ -45,7 +50,9 @@ with a local-verification residual.**
 - Residual (this issue): the *local-machine* run of the same binary and
   check. CI proof does not substitute for the developer's own installation
   working end-to-end. The GSD items above were appended under the same
-  pattern when GSD was adopted ([issue 0002](0002-adopt-gsd-core-and-gsd-pi.md)).
+  pattern when GSD was adopted ([issue 0002](0002-adopt-gsd-core-and-gsd-pi.md))
+  and extended again for Path/Atlas/Browser
+  ([issue 0004](0004-adopt-gsd-path-atlas-and-browser-pinned-and-bootstrap-installed.md)).
 
 ### Acceptance
 
@@ -60,6 +67,11 @@ with a local-verification residual.**
   scratch project on a Node 24 host; result recorded here.
 - A4 — This issue is closed with the proof outputs summarised per item
   (commands, versions, dates) — the same proof standard as other issues.
+- A5 — GSD trio activation: Path runs one gated phase in a real host
+  session; Atlas `build` + one cited question succeed on Node >= 24.16;
+  Browser's native binary is installed via the full bootstrap channel
+  (--browser-full) and one automation run completes against a real
+  Chrome/Chromium.
 
 ### Plan
 

@@ -36,3 +36,9 @@ NPM package `@opengsd/gsd-core`. **Installer and CLI for the GSD Core workflow f
 
 NPM package `@opengsd/gsd-pi`. **GSD Pi local-first coding agent binary (gsd)**. Available at: https://www.npmjs.com/package/@opengsd/gsd-pi. Accessed on: 2026-12-29.
 — cited in: [0003-gsd-pi-install-and-runtime-survey](0003-gsd-pi-install-and-runtime-survey.md)
+[4] [GSD Path — open-gsd/gsd-path](https://github.com/open-gsd/gsd-path). Available at: https://github.com/open-gsd/gsd-path. Accessed on: 2026-12-29.
+[5] [@opengsd/gsd-path on npm](https://www.npmjs.com/package/@opengsd/gsd-path). Available at: https://www.npmjs.com/package/@opengsd/gsd-path. Accessed on: 2026-12-29.
+[6] [GSD Atlas — open-gsd/gsd-atlas](https://github.com/open-gsd/gsd-atlas). Available at: https://github.com/open-gsd/gsd-atlas. Accessed on: 2026-12-29.
+[7] [@opengsd/gsd-atlas on npm](https://www.npmjs.com/package/@opengsd/gsd-atlas). Available at: https://www.npmjs.com/package/@opengsd/gsd-atlas. Accessed on: 2026-12-29.
+[8] [GSD Browser — open-gsd/gsd-browser](https://github.com/open-gsd/gsd-browser). Available at: https://github.com/open-gsd/gsd-browser. Accessed on: 2026-12-29.
+[9] [@opengsd/gsd-browser on npm](https://www.npmjs.com/package/@opengsd/gsd-browser). Available at: https://www.npmjs.com/package/@opengsd/gsd-browser. Accessed on: 2026-12-29.
