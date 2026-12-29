@@ -4,6 +4,9 @@ Execution slices — discrete units of work that trace back to an ADR or the con
 
 ## Open
 
+* [0003 — Pending outside-sandbox verifications for pinned binaries](0003-pending-outside-sandbox-verifications-for-pinned-binaries.md) - open
+
 ## Closed
 
 * [0001 — Bootstrap agentic template with Living Docs governance](0001-bootstrap-agentic-template-with-living-docs.md) - closed
+* [0002 — Adopt GSD Core and GSD Pi pinned and bootstrap-installed](0002-adopt-gsd-core-and-gsd-pi.md) - closed

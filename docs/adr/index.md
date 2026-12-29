@@ -7,3 +7,4 @@ listing plus each record's `status` / `superseded_by` frontmatter.
 
 * [0001 — Adopt Living Docs vendored under .agents/skills at a pinned version](0001-adopt-living-docs-under-agents-skills.md) - Accepted
 * [0002 — Fail-open pre-commit gate with an advisory fallback checker](0002-fail-open-precommit-and-advisory-fallback-checker.md) - Accepted
+* [0003 — Adopt GSD Core and GSD Pi pinned and bootstrap-installed](0003-adopt-gsd-core-and-gsd-pi-pinned-and-bootstrap-installed.md) - Accepted

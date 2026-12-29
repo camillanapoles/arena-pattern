@@ -7,3 +7,15 @@ node_modules/
 __pycache__/
 *.pyc
 .DS_Store
+
+# GSD generated install trees + workflow state (ADR 0003): regenerated from
+# the pins in .agents/gsd-*.version by scripts/bootstrap-gsd.sh, never
+# committed. The only tracked file under .claude/ is settings.json
+# (Living Docs hooks wiring).
+.claude/*
+!.claude/settings.json
+.pi/
+.codex/
+.planning/
+.gsd/
+.gsd-backups/

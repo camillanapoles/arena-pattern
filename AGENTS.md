@@ -74,6 +74,25 @@ installed, prefer `living-docs read guide <topic>`; the vendored `rules/` and
 - `living-docs-drift` — advisory doc-to-code drift reports:
   `.agents/skills/living-docs-drift/SKILL.md`.
 
+## GSD (execution workflow)
+
+Two more pinned tools — pins `.agents/gsd-core.version` and
+`.agents/gsd-pi.version`, installed by `scripts/bootstrap-gsd.sh`
+(`--dry-run` first; ADR 0003):
+
+- **GSD Core** — spec-driven phase-loop framework installed into your
+  runtime by its official installer (default: project-local Claude Code;
+  repeat `--core-runtime` for pi/codex/…). Never copy its source
+  agents/commands raw. Start with `/gsd-new-project` or `/gsd-onboard`.
+- **GSD Pi** — standalone agent binary (`gsd`), prefix-installed by the
+  bootstrap; its project state is database-authoritative.
+
+Boundary: this bundle is the decision memory; GSD owns execution workflow
+state only (generated, gitignored). One authority per state directory —
+modeled markdown under GSD Core alone, the database under GSD Pi. Commit
+before switching tools; use the sync/doctor/migrate bridges, never edit
+the same modeled entity in both.
+
 ## Hard rules
 
 1. **Docs-first for material decisions.** An expensive-to-reverse choice
