@@ -1,0 +1,60 @@
+name: living-docs
+
+# The hard half of the doc-gate (see docs/adr/0002): locally the pre-commit
+# hook is fail-open without the binary; here the pinned binary always runs
+# the full `living-docs check`. The pin's single home is
+# .agents/living-docs.version (first line = release tag, e.g. v0.43.0).
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Advisory fallback check (no network needed)
+        run: python3 scripts/check-bundle-fallback.py docs
+
+      - name: Install pinned living-docs binary
+        run: |
+          TAG="$(head -n 1 .agents/living-docs.version | tr -d '[:space:]')"
+          ASSET="living-docs-x86_64-unknown-linux-gnu"
+          mkdir -p "$HOME/.local/bin" /tmp/living-docs-install
+          # Verify under the asset's ORIGINAL name (the .sha256 lists it);
+          # renaming before `sha256sum -c` was the first-run CI failure
+          # (run 52568596990) — recorded in docs/research/0001.
+          curl -fsSL --retry 3 -o "/tmp/living-docs-install/$ASSET" \
+            "https://github.com/ejklock/living-docs-skill/releases/download/${TAG}/${ASSET}"
+          curl -fsSL --retry 3 -o "/tmp/living-docs-install/$ASSET.sha256" \
+            "https://github.com/ejklock/living-docs-skill/releases/download/${TAG}/${ASSET}.sha256"
+          (cd /tmp/living-docs-install && sha256sum -c "$ASSET.sha256")
+          install -m 0755 "/tmp/living-docs-install/$ASSET" "$HOME/.local/bin/living-docs"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          living-docs --version
+
+      - name: Full living-docs check
+        # On failure, mirror the report into workflow annotations so the
+        # violations are readable without opening raw job logs.
+        run: |
+          set +e
+          OUT="$(living-docs check --advisories --plain docs 2>&1)"
+          CODE=$?
+          echo "$OUT"
+          {
+            echo "### living-docs check (exit $CODE)"
+            echo '```'
+            echo "$OUT"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$CODE" -ne 0 ]; then
+            echo "$OUT" | head -n 45 | while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error::$line"
+            done
+            exit "$CODE"
+          fi

@@ -1,0 +1,9 @@
+# living-docs binary caches (never commit the platform binary; see ADR 0001)
+.living-docs/bin/
+target/
+
+# toolchain / editor noise
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
