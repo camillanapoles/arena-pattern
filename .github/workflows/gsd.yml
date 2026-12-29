@@ -73,3 +73,10 @@ jobs:
           OUT="$(/tmp/gsd-browser/bin/gsd-browser --version)"
           echo "gsd-browser --version output: $OUT (pin=$VER)"
           echo "$OUT" | grep -qF "$VER"
+
+      - name: GSD verify matrix (pins vs installed)
+        env:
+          PI_PREFIX: /tmp/gsd-pi
+          ATLAS_PREFIX: /tmp/gsd-atlas
+          BROWSER_PREFIX: /tmp/gsd-browser
+        run: bash scripts/verify-gsd.sh

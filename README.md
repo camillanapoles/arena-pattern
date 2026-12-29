@@ -79,3 +79,27 @@ residual dev-machine verifications tracked in the pending-verifications
 issue), and GSD Path, GSD Atlas (alpha), and GSD Browser join them the
 same way (ADR 0004; Path + Atlas init proven in the sandbox, Browser's
 native binary proven in CI). Atlas indexing needs Node >= 24.16.
+
+## GSD library: install and use (continuous)
+
+The five pinned GSD tools form one sequential stack (ADR 0005; flow in
+`docs/architecture/gsd-stack.md`): **Atlas** orients (cited codebase map),
+**Path** governs gated milestones, **Core** executes by default, **Pi**
+runs standalone sessions, **Browser** verifies UI-affecting work — and
+the Living Docs bundle in `docs/` closes every loop as the sole decision
+memory. Per-activity rules live in `AGENTS.md`.
+
+Install on demand, at the pins (`.agents/gsd-{core,pi,path,atlas,browser}.version`):
+
+```bash
+bash scripts/bootstrap-gsd.sh --dry-run   # preview the five pinned plans
+bash scripts/bootstrap-gsd.sh             # install (per-tool --skip-<tool> flags)
+bash scripts/verify-gsd.sh                # pin-vs-installed matrix (OK/MISSING/MISMATCH/DEGRADED)
+```
+
+**Clean main:** this branch tracks only the replication pattern — pins,
+scripts, hooks, instructions, docs. No installed GSD tree is ever
+committed (generated state is gitignored). To start a new project from
+this template: copy `main`, run the bootstrap there when GSD is needed,
+and verify. The dev branch exercises the full installation locally; new
+projects inherit the same scripts, instructions, and governance.

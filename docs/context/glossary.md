@@ -47,3 +47,6 @@ kind of knowledge has exactly one home:
 | GSD Path | The disk-backed gated pipeline installed per host by its official installer (pinned in the gsd-path pin file); its state here is gitignored execution scratch. |
 | GSD Atlas | The alpha codebase-map tool (CLI + MCP + Skill) serving cited answers from a derived, regenerable index; indexing requires Node >= 24.16 (ADR 0004). |
 | GSD Browser | The native single-binary browser automation CLI (CDP); its npm package is a wrapper whose postinstall fetches the sha256-verified binary. |
+| GSD stack | The five pinned GSD projects composed as one sequential loop — Atlas orients, Path governs, Core executes, Pi runs standalone, Browser verifies — closed by the bundle (ADR 0005). |
+| Clean main | The default branch as pure replication pattern: pins, scripts, hooks, instructions, zero generated installs tracked; installation is on demand per project. |
+| On-demand install | Installing a pinned tool only when needed, via `scripts/bootstrap-gsd.sh` from the `.agents/gsd-{core,pi,path,atlas,browser}.version` pins, then confirming with `scripts/verify-gsd.sh`. |

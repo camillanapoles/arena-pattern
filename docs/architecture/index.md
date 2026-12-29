@@ -5,3 +5,4 @@ This index is the entry point; each view file owns one diagram. Update the relev
 the same change as any structural change.
 
 * [System context](context.md) - component
+* [GSD stack sequential flow](gsd-stack.md) - component
