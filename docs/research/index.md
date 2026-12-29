@@ -7,3 +7,6 @@ also the [general references roll-up](references.md).
 * [0001 — Living Docs upstream install survey and sandbox constraints](0001-living-docs-upstream-install-survey.md) - Accepted
 * [0002 — GSD Core install and runtime survey](0002-gsd-core-install-and-runtime-survey.md) - Accepted
 * [0003 — GSD Pi install and state-model survey](0003-gsd-pi-install-and-runtime-survey.md) - Accepted
+* [0004 — GSD Path install and pipeline survey](0004-gsd-path-install-and-pipeline-survey.md) - Accepted
+* [0005 — GSD Atlas install and codebase-map survey](0005-gsd-atlas-install-and-codebase-map-survey.md) - Accepted
+* [0006 — GSD Browser install and automation survey](0006-gsd-browser-install-and-automation-survey.md) - Accepted

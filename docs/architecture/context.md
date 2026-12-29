@@ -23,6 +23,9 @@ flowchart LR
         GSDCore["GSD Core<br/>(project-local, pinned)"]
         GSDPi["GSD Pi<br/>(pinned agent binary)"]
         GSDState["GSD workflow state<br/>(generated, gitignored)"]
+        GSDPath["GSD Path<br/>(skills, pinned)"]
+        GSDAtlas["GSD Atlas<br/>(alpha map, pinned)"]
+        GSDBrowser["GSD Browser<br/>(native binary, pinned)"]
     end
     Bootstrap["scripts/bootstrap-living-docs.sh<br/>(pin: .agents/living-docs.version)"]
     BootstrapGSD["scripts/bootstrap-gsd.sh<br/>(pins: .agents/gsd-*.version)"]
@@ -41,6 +44,11 @@ flowchart LR
     BootstrapGSD -->|"npm prefix install"| GSDPi
     GSDCore -->|"execution state"| GSDState
     GSDPi -->|"execution state"| GSDState
+    BootstrapGSD -->|"official installer, local"| GSDPath
+    BootstrapGSD -->|"prefix install + init"| GSDAtlas
+    BootstrapGSD -->|"npm, native binary"| GSDBrowser
+    GSDPath -->|"pipeline state"| GSDState
+    GSDAtlas -->|"answers citing"| Bundle
     CLI -->|"validates"| Bundle
     CI -->|"installs + checks"| CLI
     CI -->|"smoke-verifies pins"| BootstrapGSD
@@ -59,6 +67,12 @@ regenerated from their pin files; their workflow state is generated and
 gitignored, and the bundle above remains the only decision memory. The
 one-authority-per-state-directory rule and rationale:
 [ADR 0003](../adr/0003-adopt-gsd-core-and-gsd-pi-pinned-and-bootstrap-installed.md).
+
+The same bootstrap installs GSD Path skills project-locally, registers the
+alpha GSD Atlas map (a derived index that cites code and ADRs), and fetches
+the native GSD Browser binary — all pinned, all regenerable, none of their
+state tracked here. Rationale:
+[ADR 0004](../adr/0004-adopt-gsd-path-atlas-and-browser-pinned-and-bootstrap-installed.md).
 
 ## Drift instrument
 

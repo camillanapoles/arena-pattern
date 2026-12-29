@@ -19,3 +19,13 @@ __pycache__/
 .planning/
 .gsd/
 .gsd-backups/
+# GSD Path pipeline state + codex-local skills (ADR 0004); Path claude-local
+# skills already fall under .claude/* above.
+.project/
+.gsd-path/
+.agents/skills/gsd-path*/
+.agents/skills/path/
+# GSD Atlas project-local module overrides / generated index inputs (the
+# store itself lives in the user state/cache dirs, outside the repo).
+.gsd-atlas/
+*.gsd-atlas-backup
