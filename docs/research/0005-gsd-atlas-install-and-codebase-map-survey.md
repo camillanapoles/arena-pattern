@@ -39,6 +39,18 @@ isolated copy of this template.
 | Storage is user-scoped (cache/state dirs under HOME); inside a repo, the project-local `.gsd-atlas/` dir holds language-module overrides, and built-in modules declare ADR directories including `docs/adr` — Atlas can find code that cites an ADR, complementing Living Docs impact queries. | CLI reference; `lang list` output | high |
 | Skills also ship standalone in the package for manual, per-project copying (e.g. a project skills dir or a one-run plugin dir) — an alternative to init's user-scope install. | Upstream install-the-skills guide | high |
 
+## Troubleshoot logged
+
+- Symptom: the first CI run of the `gsd-pins` workflow failed only in the
+  Atlas smoke step while the install itself succeeded. Cause: the step
+  assumed `--version` prints a bare version and compared by exact equality,
+  but the CLI prints a prefixed string (`gsd-atlas 0.1.0-alpha.1`). Fix:
+  match the pinned version as a substring of the output (same hardening
+  applied pre-emptively to the Browser step). Lesson recorded: verify
+  against each CLI's actual output format, never assume bare versions —
+  the bootstrap's own check already greps, which is why the sandbox run
+  passed while CI initially did not.
+
 ## Implications
 
 Atlas joins pinned but explicitly as an alpha: `scripts/bootstrap-gsd.sh`
