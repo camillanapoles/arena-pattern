@@ -2,7 +2,7 @@
 type: Research
 title: Living Docs upstream install survey and sandbox constraints
 description: How upstream living-docs installs skills and hooks, and why the binary could not be installed in the Arena sandbox.
-status: Live
+status: Accepted
 tags: [living-docs, installation, sandbox]
 timestamp: 2026-12-29T00:00:00Z
 ---

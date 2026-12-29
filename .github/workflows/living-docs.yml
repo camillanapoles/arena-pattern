@@ -39,4 +39,22 @@ jobs:
           living-docs --version
 
       - name: Full living-docs check
-        run: living-docs check docs
+        # On failure, mirror the report into workflow annotations so the
+        # violations are readable without opening raw job logs.
+        run: |
+          set +e
+          OUT="$(living-docs check --plain docs 2>&1)"
+          CODE=$?
+          echo "$OUT"
+          {
+            echo "### living-docs check (exit $CODE)"
+            echo '```'
+            echo "$OUT"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$CODE" -ne 0 ]; then
+            echo "$OUT" | head -n 45 | while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error::$line"
+            done
+            exit "$CODE"
+          fi
