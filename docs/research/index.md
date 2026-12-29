@@ -10,3 +10,4 @@ also the [general references roll-up](references.md).
 * [0004 — GSD Path install and pipeline survey](0004-gsd-path-install-and-pipeline-survey.md) - Accepted
 * [0005 — GSD Atlas install and codebase-map survey](0005-gsd-atlas-install-and-codebase-map-survey.md) - Accepted
 * [0006 — GSD Browser install and automation survey](0006-gsd-browser-install-and-automation-survey.md) - Accepted
+* [0007 — GSD five-project functional map and sequential workflow](0007-gsd-five-project-functional-map-and-sequential-workflow.md) - Accepted

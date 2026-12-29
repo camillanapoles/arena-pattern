@@ -95,6 +95,23 @@ state only (generated, gitignored). One authority per state directory —
 modeled markdown under GSD Core alone, the database under GSD Pi. Commit
 before switching tools; use the sync/doctor/migrate bridges.
 
+Continuous-use rules (ADR 0005) — every activity, in sequence:
+
+1. Orient with Atlas before touching code (map/impact, ADR-cited); if it
+   is unavailable, record why in the issue.
+2. Milestone-shaped work goes through Path gates; skip only with a
+   recorded reason.
+3. Execute in Core by default; Pi for standalone/review sessions. Commit
+   before switching tools — one authority per state directory.
+4. UI-affecting changes need Browser evidence (screenshot/flow)
+   referenced in the issue.
+5. Run `scripts/verify-gsd.sh` before relying on GSD tools; a MISMATCH
+   means stop and re-bootstrap at the pin.
+6. Generated GSD state is never committed: `main` stays the clean
+   replication pattern; installs are on demand from the pins.
+7. Durable decisions and evidence land in `docs/` via the Living Docs
+   ritual — never only inside tool state.
+
 ## Hard rules
 
 1. **Docs-first for material decisions.** An expensive-to-reverse choice

@@ -129,3 +129,15 @@ and installed by the GSD bootstrap. Their generated trees and workflow
 state stay gitignored; Atlas' index is derived data, never a second memory,
 and the bundle remains the sole decision memory. Tracked by
 [issue 0004](issues/0004-adopt-gsd-path-atlas-and-browser-pinned-and-bootstrap-installed.md).
+
+## Amendment 4 — 2026-12-29: compose the five GSD projects for continuous use
+
+[ADR 0005](adr/0005-compose-the-five-gsd-projects-sequentially-and-govern-continuous-use.md)
+binds the five adopted tools into one sequential activity loop (Atlas
+orients, Path governs, Core executes, Pi runs standalone sessions,
+Browser verifies), governed per activity in `AGENTS.md` and drawn in
+`docs/architecture/gsd-stack.md`. `main` is ratified as the clean
+replication pattern — pins, scripts, hooks, instructions — with
+installations on demand from the pins; the dev branch exercises the full
+installation locally (generated trees gitignored everywhere). Tracked by
+[issue 0005](issues/0005-map-govern-and-verify-the-five-gsd-projects-for-continuous-use.md).

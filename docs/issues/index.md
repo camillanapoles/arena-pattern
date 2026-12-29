@@ -11,3 +11,4 @@ Execution slices — discrete units of work that trace back to an ADR or the con
 * [0001 — Bootstrap agentic template with Living Docs governance](0001-bootstrap-agentic-template-with-living-docs.md) - closed
 * [0002 — Adopt GSD Core and GSD Pi pinned and bootstrap-installed](0002-adopt-gsd-core-and-gsd-pi.md) - closed
 * [0004 — Adopt GSD Path, Atlas, and Browser pinned and bootstrap-installed](0004-adopt-gsd-path-atlas-and-browser-pinned-and-bootstrap-installed.md) - closed
+* [0005 — Map, govern, and verify the five GSD projects for continuous use](0005-map-govern-and-verify-the-five-gsd-projects-for-continuous-use.md) - closed

@@ -74,6 +74,9 @@ the native GSD Browser binary — all pinned, all regenerable, none of their
 state tracked here. Rationale:
 [ADR 0004](../adr/0004-adopt-gsd-path-atlas-and-browser-pinned-and-bootstrap-installed.md).
 
+The five compose as one sequential activity loop — see the
+[GSD stack flow](gsd-stack.md) view.
+
 ## Drift instrument
 
 Drift caught by: `living-docs check docs` (pre-commit locally when the

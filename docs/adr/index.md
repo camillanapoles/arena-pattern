@@ -9,3 +9,4 @@ listing plus each record's `status` / `superseded_by` frontmatter.
 * [0002 — Fail-open pre-commit gate with an advisory fallback checker](0002-fail-open-precommit-and-advisory-fallback-checker.md) - Accepted
 * [0003 — Adopt GSD Core and GSD Pi pinned and bootstrap-installed](0003-adopt-gsd-core-and-gsd-pi-pinned-and-bootstrap-installed.md) - Accepted
 * [0004 — Adopt GSD Path, Atlas, and Browser pinned and bootstrap-installed](0004-adopt-gsd-path-atlas-and-browser-pinned-and-bootstrap-installed.md) - Accepted
+* [0005 — Compose the five GSD projects sequentially and govern continuous use](0005-compose-the-five-gsd-projects-sequentially-and-govern-continuous-use.md) - Accepted
