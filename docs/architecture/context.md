@@ -20,10 +20,14 @@ flowchart LR
         Skills[".agents/skills/<br/>(living-docs corpus)"]
         Bundle["docs/ bundle<br/>records + indexes"]
         Hook[".githooks/pre-commit<br/>+ session hooks"]
+        GSDCore["GSD Core<br/>(project-local, pinned)"]
+        GSDPi["GSD Pi<br/>(pinned agent binary)"]
+        GSDState["GSD workflow state<br/>(generated, gitignored)"]
     end
     Bootstrap["scripts/bootstrap-living-docs.sh<br/>(pin: .agents/living-docs.version)"]
+    BootstrapGSD["scripts/bootstrap-gsd.sh<br/>(pins: .agents/gsd-*.version)"]
     CLI["living-docs CLI<br/>(pinned binary, not committed)"]
-    CI["GitHub Actions<br/>(hard gate)"]
+    CI["GitHub Actions<br/>(hard gates)"]
 
     Agent --> Rules
     Rules --> Skills
@@ -33,8 +37,13 @@ flowchart LR
     Bootstrap -->|"installs pinned"| CLI
     Bootstrap -->|"re-vendors + arms"| Skills
     Bootstrap -->|"arms"| Hook
+    BootstrapGSD -->|"official installer, local"| GSDCore
+    BootstrapGSD -->|"npm prefix install"| GSDPi
+    GSDCore -->|"execution state"| GSDState
+    GSDPi -->|"execution state"| GSDState
     CLI -->|"validates"| Bundle
     CI -->|"installs + checks"| CLI
+    CI -->|"smoke-verifies pins"| BootstrapGSD
 ```
 
 The agent reads its rules from `AGENTS.md`, loads the discipline from the
@@ -43,6 +52,13 @@ bundle; the bootstrap installs the CLI from the pin and arms the hooks; CI
 repeats the install and check as the hard gate. Placement and enforcement
 rationale: [ADR 0001](../adr/0001-adopt-living-docs-under-agents-skills.md),
 [ADR 0002](../adr/0002-fail-open-precommit-and-advisory-fallback-checker.md).
+
+GSD joins as pinned execution tooling: the GSD bootstrap installs GSD Core
+into the runtime (project-local) and GSD Pi as a prefix binary, both
+regenerated from their pin files; their workflow state is generated and
+gitignored, and the bundle above remains the only decision memory. The
+one-authority-per-state-directory rule and rationale:
+[ADR 0003](../adr/0003-adopt-gsd-core-and-gsd-pi-pinned-and-bootstrap-installed.md).
 
 ## Drift instrument
 

@@ -109,3 +109,13 @@ Amendments are appended here as `## Amendment N — YYYY-MM-DD: summary`; the se
 
 Ratified by [issue 0001](issues/0001-bootstrap-agentic-template-with-living-docs.md),
 which also records the bootstrap method and the decisions taken along the way.
+
+## Amendment 2 — 2026-12-29: adopt GSD Core and GSD Pi under the same pin discipline
+
+The Phase-1 out-of-scope line on GSD tooling is superseded.
+[ADR 0003](adr/0003-adopt-gsd-core-and-gsd-pi-pinned-and-bootstrap-installed.md)
+adopts both projects pinned (one pin file each), installed by
+`scripts/bootstrap-gsd.sh`, with generated install trees and GSD workflow
+state gitignored. Living Docs remains the sole decision memory; GSD owns
+execution workflow state only, under one authority per state directory.
+Tracked by [issue 0002](issues/0002-adopt-gsd-core-and-gsd-pi.md).

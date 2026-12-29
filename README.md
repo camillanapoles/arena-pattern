@@ -38,7 +38,8 @@ The canonical method is recorded once — in
 2. Keep the pin single-homed in `.agents/living-docs.version`; bump it only
    by editing that file, then run `scripts/bootstrap-living-docs.sh --refresh-skills`
    to re-vendor `.agents/skills/` from the new tag.
-3. Run `scripts/bootstrap-living-docs.sh` to install the pinned binary,
+3. Run `scripts/bootstrap-living-docs.sh` (Living Docs binary + hooks) and
+   `scripts/bootstrap-gsd.sh` (GSD Core local install + GSD Pi prefix):
    materialise hooks, and verify — expect `living-docs check docs` green
    (first binary run may normalise indexes via `living-docs manage index`;
    review the diff).
@@ -56,10 +57,12 @@ never a second canonical copy.
 |---|---|
 | `AGENTS.md` (+ `CLAUDE.md` symlink) | Hard rules + session-start ritual for any agent |
 | `.agents/skills/` | Vendored Living Docs corpus (4 skills: rules + templates), pinned |
+| `.agents/gsd-core.version`, `.agents/gsd-pi.version` | Single-home pins for GSD Core and GSD Pi (same discipline) |
 | `.agents/living-docs.version` | Single home of the upstream pin |
 | `.living-docs/hooks/`, `.githooks/pre-commit`, `.claude/settings.json` | Session teaching + pre-commit doc-gate, as upstream installs them |
 | `docs/` | Living bundle: constitution, ADRs, issues, research, context, Mermaid views — the project's memory (method, insight, troubleshoot, anti-patterns each have a designated home: `docs/context/glossary.md`) |
 | `scripts/bootstrap-living-docs.sh` | Idempotent install/refresh/verify from the pin |
+| `scripts/bootstrap-gsd.sh` | Installs GSD Core (official installer, local) and GSD Pi (pinned npm prefix); generated trees gitignored |
 | `scripts/check-bundle-fallback.py` | Advisory subset checker for binary-less environments (never the authority) |
 | `.github/workflows/living-docs.yml` | Hard gate: installs the pin, runs `living-docs check docs` |
 
@@ -70,4 +73,7 @@ Template Phase 1 is bootstrapped and recorded in
 Known environment quirk, recorded in `docs/research/0001-…`: in the Arena
 sandbox the upstream release-asset host is unreachable, so the binary could
 not be installed there; the bootstrap's three channels (release asset → npm
-→ Cargo) cover normal machines, and CI always gates.
+→ Cargo) cover normal machines, and CI always gates. GSD Core and GSD Pi
+are adopted pinned the same way (ADR 0003; installs proven in the sandbox,
+residual dev-machine verifications tracked in the pending-verifications
+issue).

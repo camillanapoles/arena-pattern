@@ -1,0 +1,43 @@
+name: gsd-pins
+
+# Smoke-verifies the two GSD pins (ADR 0003): installs GSD Core locally at
+# the pin on Node 24 and checks the payload version, then installs GSD Pi
+# at the pin (ignore-scripts channel: the browser native binary download
+# does not run in every environment) and checks `gsd --version`.
+# Pins live in .agents/gsd-core.version and .agents/gsd-pi.version.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: GSD Core local install smoke (pinned)
+        run: |
+          TAG="$(head -n 1 .agents/gsd-core.version | tr -d '[:space:]')"
+          VER="${TAG#v}"
+          npx --yes "@opengsd/gsd-core@$VER" --claude --local
+          HAVE="$(cat .claude/gsd-core/VERSION)"
+          echo "payload VERSION=$HAVE pin=$VER"
+          test "$HAVE" = "$VER"
+
+      - name: GSD Pi install smoke (pinned)
+        run: |
+          TAG="$(head -n 1 .agents/gsd-pi.version | tr -d '[:space:]')"
+          VER="${TAG#v}"
+          npm install -g --prefix /tmp/gsd-pi --ignore-scripts --no-audit --no-fund "@opengsd/gsd-pi@$VER"
+          HAVE="$(/tmp/gsd-pi/bin/gsd --version | tail -n 1 | tr -d '[:space:]')"
+          echo "gsd --version=$HAVE pin=$VER"
+          test "$HAVE" = "$VER"
