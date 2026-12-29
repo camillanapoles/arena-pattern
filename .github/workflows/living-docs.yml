@@ -25,13 +25,16 @@ jobs:
         run: |
           TAG="$(head -n 1 .agents/living-docs.version | tr -d '[:space:]')"
           ASSET="living-docs-x86_64-unknown-linux-gnu"
-          mkdir -p "$HOME/.local/bin"
-          curl -fsSL -o "$HOME/.local/bin/living-docs" \
+          mkdir -p "$HOME/.local/bin" /tmp/living-docs-install
+          # Verify under the asset's ORIGINAL name (the .sha256 lists it);
+          # renaming before `sha256sum -c` was the first-run CI failure
+          # (run 52568596990) — recorded in docs/research/0001.
+          curl -fsSL --retry 3 -o "/tmp/living-docs-install/$ASSET" \
             "https://github.com/ejklock/living-docs-skill/releases/download/${TAG}/${ASSET}"
-          curl -fsSL -o /tmp/living-docs.sha256 \
+          curl -fsSL --retry 3 -o "/tmp/living-docs-install/$ASSET.sha256" \
             "https://github.com/ejklock/living-docs-skill/releases/download/${TAG}/${ASSET}.sha256"
-          (cd "$HOME/.local/bin" && sha256sum -c /tmp/living-docs.sha256)
-          chmod +x "$HOME/.local/bin/living-docs"
+          (cd /tmp/living-docs-install && sha256sum -c "$ASSET.sha256")
+          install -m 0755 "/tmp/living-docs-install/$ASSET" "$HOME/.local/bin/living-docs"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           living-docs --version
 

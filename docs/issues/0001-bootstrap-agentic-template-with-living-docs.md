@@ -59,6 +59,11 @@ reverse; the expensive ones are the two ADRs):
   same asset, while `git clone` works and no Rust toolchain exists. Hence
   the three-channel binary install in the bootstrap and the vendored-source
   placement. Evidence: research 0001, Findings rows 6–9.
+- **Troubleshoot (post-commit, same day):** first CI run failed installing
+  the binary — the workflow ran `sha256sum -c` after renaming the download,
+  but the checksum file names the original asset. Fixed by verifying under
+  the asset's original name before installing; full row in
+  [research 0001](../research/0001-living-docs-upstream-install-survey.md).
 - **Anti-patterns named and banned by this bootstrap:** tracking upstream
   `main`; committing the platform binary; hand-editing indexes as a routine
   (CLI owns them; `manage index` repairs); routine `--no-verify`;
