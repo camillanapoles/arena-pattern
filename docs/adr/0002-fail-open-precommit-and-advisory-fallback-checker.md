@@ -4,7 +4,7 @@ title: Fail-open pre-commit gate with an advisory fallback checker
 description: Keep the upstream fail-open local doc-gate, gate hard in CI, and cover binary-less environments with an explicitly advisory subset checker.
 owner: arena-pattern maintainers
 status: Accepted
-tags: [governance, hooks, ci]
+tags: [ci, governance, hooks]
 timestamp: 2026-12-29T00:00:00Z
 ---
 

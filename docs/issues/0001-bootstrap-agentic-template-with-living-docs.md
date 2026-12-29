@@ -64,6 +64,10 @@ reverse; the expensive ones are the two ADRs):
   but the checksum file names the original asset. Fixed by verifying under
   the asset's original name before installing; full row in
   [research 0001](../research/0001-living-docs-upstream-install-survey.md).
+- **Method note (tooling troubleshoot):** never edit the same file with two
+  parallel calls — the second write silently resurrects the first call's
+  stale content (observed: re-sorted `tags:` reverted under a concurrent
+  edit). One writer per file per turn; verify with the fallback checker.
 - **Anti-patterns named and banned by this bootstrap:** tracking upstream
   `main`; committing the platform binary; hand-editing indexes as a routine
   (CLI owns them; `manage index` repairs); routine `--no-verify`;

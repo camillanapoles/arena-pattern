@@ -4,7 +4,7 @@ title: Adopt Living Docs vendored under .agents/skills at a pinned version
 description: Install the living-docs skill corpus, hooks, and pin under .agents/skills (plural) so any agent harness can load the governance discipline offline.
 owner: arena-pattern maintainers
 status: Accepted
-tags: [governance, agents, living-docs]
+tags: [agents, governance, living-docs]
 timestamp: 2026-12-29T00:00:00Z
 ---
 
@@ -101,7 +101,8 @@ We will adopt Living Docs as follows:
   (`diff -r` vs a clone of the tag, excluding `tests/`).
 - `scripts/bootstrap-living-docs.sh --dry-run` prints the plan, changes nothing.
 - With the binary: `living-docs check docs` exits 0 (first run may normalise
-  hand-written indexes via `manage index`; review any diff as formatting).
+  hand-written indexes/frontmatter via `manage index`/`manage fmt` — e.g.
+  canonical serialization sorts `tags:`; review any diff as formatting).
 - Fitness function: `.github/workflows/living-docs.yml` fails on drift.
 
 # References

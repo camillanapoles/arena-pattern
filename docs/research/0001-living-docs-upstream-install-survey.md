@@ -3,7 +3,7 @@ type: Research
 title: Living Docs upstream install survey and sandbox constraints
 description: How upstream living-docs installs skills and hooks, and why the binary could not be installed in the Arena sandbox.
 status: Accepted
-tags: [living-docs, installation, sandbox]
+tags: [installation, living-docs, sandbox]
 timestamp: 2026-12-29T00:00:00Z
 ---
 
@@ -44,6 +44,7 @@ and `pypi.org`.
 | The npm package is a downloader shim: its tarball (4 files) fetches the same release asset and verifies sha256 — so it hits the same blocked host. It does, however, confirm release assets exist for `linux-x64`, `linux-arm64`, `darwin-x64`, `darwin-arm64`. | `npm pack @ejklock/living-docs@0.43.0`, `lib/asset.js` | high |
 | `git clone` from `github.com` works in the sandbox; `cargo`/`rustc` are absent, so a source build of the CLI is unavailable here. | clone of tag `v0.43.0`; toolchain probe | high |
 | Therefore the full corpus is obtainable offline only by vendoring `skills/` from the pinned source clone — the same folder the binary embeds (`RustEmbed` over `../skills/`). | findings above, combined | medium |
+| Hand-written frontmatter failed the canonical round-trip check on the first full CI run: canonical serialization emits `tags:` **sorted alphabetically** (and indexes are compared byte-for-byte against `manage index` output). Fix: sort tags, conform indexes to generator output; the fallback checker now also asserts sorted tags. | CI run 52568767607 (4 violations, all non-canonical frontmatter); `record/canonical.rs` `push_tags` sorts | high |
 | First CI run failed at the binary-install step: the workflow verified `sha256sum -c` *after* renaming the download to `living-docs`, but the `.sha256` file names the original asset (`living-docs-x86_64-unknown-linux-gnu`), so the check cannot open its file. Fix: download and verify under the original asset name, then install. The bootstrap script already did this correctly; only the workflow was wrong. | GitHub Actions run 52568596990 (install step failed; fallback step passed); fixed in the same change that adds this row | high |
 
 ## Implications

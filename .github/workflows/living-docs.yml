@@ -43,7 +43,7 @@ jobs:
         # violations are readable without opening raw job logs.
         run: |
           set +e
-          OUT="$(living-docs check --plain docs 2>&1)"
+          OUT="$(living-docs check --advisories --plain docs 2>&1)"
           CODE=$?
           echo "$OUT"
           {

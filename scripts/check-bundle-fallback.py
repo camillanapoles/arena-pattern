@@ -103,6 +103,13 @@ def main() -> int:
                     violations.append(f"{rel}: frontmatter '{key}:' still holds a template placeholder")
             if "timestamp" not in fm:
                 violations.append(f"{rel}: frontmatter lacks 'timestamp:'")
+            # Canonical serialization sorts tags (record/canonical.rs):
+            # an unsorted flow list fails the real check's round-trip.
+            tags_raw = fm.get("tags", "")
+            if tags_raw.startswith("[") and tags_raw.endswith("]"):
+                tags = [t.strip().strip('"').strip("'") for t in tags_raw[1:-1].split(",") if t.strip()]
+                if tags != sorted(tags):
+                    violations.append(f"{rel}: frontmatter 'tags:' not in canonical sorted order: {tags}")
 
         for m in PLACEHOLDER_RE.finditer(strip_code(body)):
             violations.append(f"{rel}: unfilled placeholder {m.group(0)!r} in body")
