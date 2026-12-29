@@ -3,7 +3,7 @@ type: Issue
 title: Bootstrap agentic template with Living Docs governance
 description: Install the Living Docs skill, hooks, and docs bundle into this template so cloned projects inherit governed, recorded agent work.
 owner: arena-pattern maintainers
-status: done
+status: closed
 labels: [template, governance, living-docs]
 blocked_by: []
 timestamp: 2026-12-29T00:00:00Z

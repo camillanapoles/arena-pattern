@@ -22,8 +22,8 @@ research, Mermaid views), checked by a deterministic CLI (`living-docs`).
 Forces from the upstream install survey
 ([research 0001](../research/0001-living-docs-upstream-install-survey.md)):
 
-- Upstream `manage install skills` targets per-harness dirs (`.claude/skills`,
-  `.codex/skills`, …) for `claude`/`opencode`/`codex`/`pi`; `--dir` overrides
+- Upstream `manage install skills` targets per-harness skills directories for the
+  `claude`/`opencode`/`codex`/`pi` harnesses; `--dir` overrides
   the destination. The cross-harness convention is `.agents/skills` —
   **plural**; no harness uses a singular `.agent/`.
 - A native install puts only slim `SKILL.md` stubs on disk; full `rules/` and
@@ -58,7 +58,7 @@ We will adopt Living Docs as follows:
 
 - *`.agent/` singular* — recognised by no harness; `.agents/skills` is the
   cross-harness convention (research 0001).
-- *`.claude/skills/` only* — locks the template to one harness.
+- *One vendor's native skills dir only* — locks the template to one harness.
 - *Slim-stub-only install* — rules exist only inside the binary; binary-less
   environments lose the discipline (the exact bootstrap failure).
 - *Committing the binary* — platform-specific bloat, drifts from the pin.

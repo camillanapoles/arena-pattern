@@ -1,7 +1,7 @@
 ---
 type: Reference
-title: Research — general references roll-up
-description: Cross-research bibliography. Derived index of every source cited under docs/research/; each note's own # References is the authoritative home.
+title: References (general roll-up)
+description: "Cross-research bibliography. Derived index of every source cited under docs/research/; each note's own # References is the authoritative home."
 status: Live
 tags: [bibliography, index, references, roll-up]
 timestamp: 2026-12-29T00:00:00Z
