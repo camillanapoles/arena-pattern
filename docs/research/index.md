@@ -11,3 +11,4 @@ also the [general references roll-up](references.md).
 * [0005 — GSD Atlas install and codebase-map survey](0005-gsd-atlas-install-and-codebase-map-survey.md) - Accepted
 * [0006 — GSD Browser install and automation survey](0006-gsd-browser-install-and-automation-survey.md) - Accepted
 * [0007 — GSD five-project functional map and sequential workflow](0007-gsd-five-project-functional-map-and-sequential-workflow.md) - Accepted
+* [0008 — PR automation with lego blocks and sha256 cache survey](0008-pr-automation-lego-blocks-and-sha256-cache-survey.md) - Accepted

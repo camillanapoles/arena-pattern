@@ -50,3 +50,8 @@ kind of knowledge has exactly one home:
 | GSD stack | The five pinned GSD projects composed as one sequential loop — Atlas orients, Path governs, Core executes, Pi runs standalone, Browser verifies — closed by the bundle (ADR 0005). |
 | Clean main | The default branch as pure replication pattern: pins, scripts, hooks, instructions, zero generated installs tracked; installation is on demand per project. |
 | On-demand install | Installing a pinned tool only when needed, via `scripts/bootstrap-gsd.sh` from the `.agents/gsd-{core,pi,path,atlas,browser}.version` pins, then confirming with `scripts/verify-gsd.sh`. |
+| Lego block | A reusable CI unit (reusable workflow): the living-docs check or the gsd-pins smoke, independently green/red, composed by callers. |
+| Gate (PR) | The single verdict surface of `pr-gate`: changed-only plan, block results, one updated-in-place comment; green/red decides mergeability. |
+| Cache lock | The rule that reusable blocks enter the pool only from green runs on `main`, keyed by sha256 of inputs and re-verified against pins on restore. |
+| Automerge opt-in | Per-PR consent via the `automerge` label: merge automatically (merge commit) after a green gate, same-repo non-draft PRs only. |
+| Lib tag | Annotated git tag `lib/<name>@<version>` on `main` naming a library block composition (its living-docs or gsd pin state). |
