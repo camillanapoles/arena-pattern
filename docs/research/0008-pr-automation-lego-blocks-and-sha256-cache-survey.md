@@ -1,7 +1,7 @@
 ---
 type: Research
 title: PR automation with lego blocks and sha256 cache survey
-description: Baseline audit of the two always-run workflows and design evidence for the modular plan-to-gate pipeline: changed-only block matrix, sha256-keyed reusable blocks built from green main, single-comment verdict, and opt-in automerge.
+description: Baseline audit of the two always-run workflows and design evidence for the modular plan-to-gate pipeline — changed-only block matrix, sha256-keyed reusable blocks built from green main, single-comment verdict, and opt-in automerge.
 status: Accepted
 tags: [automation, ci, governance]
 timestamp: 2026-12-29T00:00:00Z
