@@ -1,82 +1,17 @@
 name: gsd-pins
 
-# Smoke-verifies the five GSD pins (ADR 0003/0004): installs GSD Core and
-# GSD Path locally at their pins on Node 24 and checks payload versions,
-# installs GSD Pi at its pin (ignore-scripts channel: the browser native
-# binary download does not run in every environment) and checks
-# `gsd --version`, installs the alpha GSD Atlas at its pin and checks
-# `gsd-atlas --version`, and installs GSD Browser FULL (native binary via
-# postinstall — GitHub runners have release egress) and checks
-# `gsd-browser --version`.
+# Push-to-main caller of the gsd-pins lego block (ADR 0006). PRs are
+# gated by pr-gate.yml, which calls the same block only when its inputs
+# changed. Green runs here are what build the reusable prefix blocks.
 # Pins live in .agents/gsd-{core,pi,path,atlas,browser}.version.
 
 on:
   push:
-  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Node 24
-        uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-
-      - name: GSD Core local install smoke (pinned)
-        run: |
-          TAG="$(head -n 1 .agents/gsd-core.version | tr -d '[:space:]')"
-          VER="${TAG#v}"
-          npx --yes "@opengsd/gsd-core@$VER" --claude --local
-          HAVE="$(cat .claude/gsd-core/VERSION)"
-          echo "payload VERSION=$HAVE pin=$VER"
-          test "$HAVE" = "$VER"
-
-      - name: GSD Pi install smoke (pinned)
-        run: |
-          TAG="$(head -n 1 .agents/gsd-pi.version | tr -d '[:space:]')"
-          VER="${TAG#v}"
-          npm install -g --prefix /tmp/gsd-pi --ignore-scripts --no-audit --no-fund "@opengsd/gsd-pi@$VER"
-          HAVE="$(/tmp/gsd-pi/bin/gsd --version | tail -n 1 | tr -d '[:space:]')"
-          echo "gsd --version=$HAVE pin=$VER"
-          test "$HAVE" = "$VER"
-
-      - name: GSD Path local install smoke (pinned)
-        run: |
-          TAG="$(head -n 1 .agents/gsd-path.version | tr -d '[:space:]')"
-          VER="${TAG#v}"
-          npx --yes "@opengsd/gsd-path@$VER" --claude --local
-          HAVE="$(cat .claude/skills/gsd-path/VERSION | tr -d '[:space:]')"
-          echo "payload VERSION=$HAVE pin=$VER"
-          test "$HAVE" = "$VER"
-
-      - name: GSD Atlas install smoke (pinned, alpha)
-        run: |
-          TAG="$(head -n 1 .agents/gsd-atlas.version | tr -d '[:space:]')"
-          VER="${TAG#v}"
-          npm install -g --prefix /tmp/gsd-atlas --no-audit --no-fund "@opengsd/gsd-atlas@$VER"
-          OUT="$(/tmp/gsd-atlas/bin/gsd-atlas --version)"
-          echo "gsd-atlas --version output: $OUT (pin=$VER)"
-          echo "$OUT" | grep -qF "$VER"
-          /tmp/gsd-atlas/bin/gsd-atlas lang list
-
-      - name: GSD Browser full install smoke (pinned)
-        run: |
-          TAG="$(head -n 1 .agents/gsd-browser.version | tr -d '[:space:]')"
-          VER="${TAG#v}"
-          npm install -g --prefix /tmp/gsd-browser --no-audit --no-fund "@opengsd/gsd-browser@$VER"
-          OUT="$(/tmp/gsd-browser/bin/gsd-browser --version)"
-          echo "gsd-browser --version output: $OUT (pin=$VER)"
-          echo "$OUT" | grep -qF "$VER"
-
-      - name: GSD verify matrix (pins vs installed)
-        env:
-          PI_PREFIX: /tmp/gsd-pi
-          ATLAS_PREFIX: /tmp/gsd-atlas
-          BROWSER_PREFIX: /tmp/gsd-browser
-        run: bash scripts/verify-gsd.sh
+    uses: ./.github/workflows/block-gsd-pins.yml

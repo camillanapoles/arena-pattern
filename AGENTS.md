@@ -112,6 +112,13 @@ Continuous-use rules (ADR 0005) — every activity, in sequence:
 7. Durable decisions and evidence land in `docs/` via the Living Docs
    ritual — never only inside tool state.
 
+PR automation (ADR 0006): PRs run the `pr-gate` — a changed-only plan
+selects the living-docs / gsd-pins lego blocks, sha256-keyed caches reuse
+blocks from green `main` (always re-verified against pins), and one
+updated-in-place comment carries the verdict. Never bypass the gate;
+merge happens automatically only with the per-PR `automerge` label.
+Bump a pin → move its `lib/<name>@<version>` tag in the same change.
+
 ## Hard rules
 
 1. **Docs-first for material decisions.** An expensive-to-reverse choice

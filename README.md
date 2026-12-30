@@ -103,3 +103,29 @@ committed (generated state is gitignored). To start a new project from
 this template: copy `main`, run the bootstrap there when GSD is needed,
 and verify. The dev branch exercises the full installation locally; new
 projects inherit the same scripts, instructions, and governance.
+
+## PR automation, library tags, and the two libraries in main
+
+`main` carries **two libraries** in the same clean pattern — single-home
+pin, bootstrap script, verify matrix row, tags: **Living Docs**
+(`.agents/living-docs.version`, `scripts/bootstrap-living-docs.sh`,
+vendored corpus under `.agents/skills/`, hooks) and the **GSD stack**
+(five pins, `scripts/bootstrap-gsd.sh`, `scripts/verify-gsd.sh`). New
+projects copy `main` and install either library on demand.
+
+PRs are monitored by `.github/workflows/pr-gate.yml` (ADR 0006): a
+changed-only **plan** selects the reusable **lego blocks**
+(`block-living-docs`, `block-gsd-pins`); blocks are cached by the sha256
+of their inputs (pins + bootstrap scripts), saved only from green runs,
+and re-verified against the pins after every restore — reuse from green
+`main`, never instead of truth. A single **gate** comment (updated in
+place) carries the verdict, block decisions, and lib tags. Adding the
+**`automerge`** label opts a same-repo, non-draft PR into an automatic
+merge commit once the gate is green. Annotated **`lib/<name>@<version>`**
+tags on `main` name each library block's composition; move the tag
+whenever its pin moves.
+
+One manual hardening step: enable branch protection on `main` requiring
+the `gate` check (.github/workflows/pr-gate.yml) — everything else is
+code. Note: bot merges via `GITHUB_TOKEN` do not retrigger push CI
+(GitHub limitation); the gate already proved the merged content.

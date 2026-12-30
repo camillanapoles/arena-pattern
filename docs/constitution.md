@@ -141,3 +141,16 @@ replication pattern — pins, scripts, hooks, instructions — with
 installations on demand from the pins; the dev branch exercises the full
 installation locally (generated trees gitignored everywhere). Tracked by
 [issue 0005](issues/0005-map-govern-and-verify-the-five-gsd-projects-for-continuous-use.md).
+
+## Amendment 5 — 2026-12-29: govern PRs as lego blocks with a single gate
+
+[ADR 0006](adr/0006-lego-block-pr-automation-with-sha256-cache-and-opt-in-automerge.md)
+makes PR verification modular: a changed-only plan selects reusable
+blocks (living-docs check, gsd-pins), sha256-keyed caches recycle blocks
+built from green runs on `main` (re-verified against pins on restore, so
+reuse never bypasses truth), one gate comment carries the verdict, and
+merging is automatic only under the per-PR `automerge` opt-in. Library
+blocks carry `lib/<name>@<version>` tags on `main` as provenance; `main`
+holds both libraries (Living Docs and GSD) in the same clean pattern.
+Tracked by
+[issue 0006](issues/0006-lego-block-pr-automation-with-sha256-cache-and-opt-in-automerge.md).
