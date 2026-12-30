@@ -40,6 +40,18 @@ at pins, Browser wrapper-only); checked the remote tag/label surface
 | Library identity on the remote was implicit: pins lived only as files. Explicit mutable-friendly tags (`lib/<name>@<version>`) pointing at the `main` commit carrying those pins make each block's provenance addressable and reusable by consumers. Six tags created at the phase-4 `main` tip. | `git tag -l` after push, 2026-12-29 | high |
 | Symmetry gap found while auditing: `main` already carries the Living Docs library in the same pattern as GSD (pin `.agents/living-docs.version`, `scripts/bootstrap-living-docs.sh`, vendored corpus, hooks), but the verify matrix covered only the five GSD tools. Baseline row added: binary MISSING here (egress), proven in CI. | Matrix run, 2026-12-29 | high |
 
+## Troubleshoot logged
+
+- Symptom: the first `pr-gate` run failed the living-docs block in 5s.
+  Cause (two bundled violations only the real binary gate catches — the
+  advisory fallback checker passed): research 0008's description carried
+  an unquoted `: ` that broke its YAML frontmatter parse, and research
+  0007 still backticked a generated skills tree path that does not exist
+  in a fresh checkout (PATH-MISSING). Fix: punctuation corrected, path
+  de-backticked. Lesson recorded: the plan-gated block earns its keep on
+  first contact — infra changes are exactly when full verification must
+  run, and this PR touches workflows, so both blocks ran.
+
 ## Implications
 
 Shape adopted in
