@@ -52,6 +52,15 @@ at pins, Browser wrapper-only); checked the remote tag/label surface
   first contact — infra changes are exactly when full verification must
   run, and this PR touches workflows, so both blocks ran.
 
+- Symptom: after the first green gate, the labeled rerun failed the
+  living-docs block with exit 127. Cause: on a cache hit the binary was
+  restored under the runner temp dir, but the install step that copies it
+  onto `~/.local/bin` only ran on a miss — so `living-docs` was not on
+  PATH. Fix: a materialize step copies the cached binary into place on
+  hits. Lesson recorded: every cache-hit path needs its own end-to-end
+  exercise; a restore is not an install. Note the safety held meanwhile:
+  the red gate correctly kept `automerge` skipped.
+
 ## Implications
 
 Shape adopted in

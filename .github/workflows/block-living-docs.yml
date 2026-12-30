@@ -48,6 +48,12 @@ jobs:
           install -m 0755 "/tmp/living-docs-install/$ASSET" "$HOME/.local/bin/living-docs"
           install -m 0755 "/tmp/living-docs-install/$ASSET" "${{ runner.temp }}/living-docs-bin/living-docs"
 
+      - name: Materialize cached binary onto the PATH location
+        if: steps.ldcache.outputs.cache-hit == 'true'
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          install -m 0755 "${{ runner.temp }}/living-docs-bin/living-docs" "$HOME/.local/bin/living-docs"
+
       - name: Put living-docs on PATH and verify against the pin
         run: |
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
