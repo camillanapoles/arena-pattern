@@ -13,3 +13,4 @@ Execution slices — discrete units of work that trace back to an ADR or the con
 * [0004 — Adopt GSD Path, Atlas, and Browser pinned and bootstrap-installed](0004-adopt-gsd-path-atlas-and-browser-pinned-and-bootstrap-installed.md) - closed
 * [0005 — Map, govern, and verify the five GSD projects for continuous use](0005-map-govern-and-verify-the-five-gsd-projects-for-continuous-use.md) - closed
 * [0006 — Lego-block PR automation with sha256 cache and opt-in automerge](0006-lego-block-pr-automation-with-sha256-cache-and-opt-in-automerge.md) - closed
+* [0007 — Audit start rules and gate-driven actions, close the ritual gap](0007-audit-start-rules-and-gate-driven-actions.md) - closed

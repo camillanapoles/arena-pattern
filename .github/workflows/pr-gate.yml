@@ -108,6 +108,7 @@ jobs:
             const icon = verdict === 'PASS' ? '✅' : '❌';
             const row = (name, run, result, tags) =>
               `| ${name} | ${run === 'true' ? 'ran' : 'skipped (inputs unchanged)'} | ${result} | ${tags} |`;
+            const dbg = `labels=${JSON.stringify((context.payload.pull_request.labels || []).map(l => l.name))} draft=${context.payload.pull_request.draft} headRepo=${context.payload.pull_request.head.repo.full_name} repo=${context.repo.owner}/${context.repo.repo}`;
             const body = [
               '<!-- arena-pattern:pr-gate -->',
               `### ${icon} PR gate: **${verdict}** (ADR 0006)`,
@@ -120,6 +121,7 @@ jobs:
               row('gsd-pins', process.env.GSD_RUN, process.env.GSD_RESULT, process.env.GSD_PINS.trim()),
               '',
               `Run: ${process.env.RUN_URL}`,
+              `debug: ${dbg}`,
               verdict === 'PASS'
                 ? 'Gate green. With the `automerge` label on a same-repo, non-draft PR, this merges automatically (merge commit).'
                 : 'Gate red — fix the failing block above; this comment updates in place on the next run.',
