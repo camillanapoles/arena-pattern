@@ -150,7 +150,7 @@ flowchart TD
     end
     subgraph MAIN["main (push)"]
       BL1 & BL2 --> MAING[living-docs + gsd-pins callers]
-      MAING --> TAGS[lib/<name>@<version> tags]
+      MAING --> TAGS["lib/<name>@<version> tags"]
     end
     subgraph CADENCE["Scheduled / at milestone close (GSD Path)"]
       WEEKLY[Weekly: repo-health sweep + skill drift] --> LD

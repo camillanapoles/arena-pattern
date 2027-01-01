@@ -17,7 +17,7 @@ reviewed*. Blocked on [ADR 0008](../adr/0008-adopt-proportionate-review-skills.m
 ratification. Design evidence:
 [research 0011](../research/0011-proportionate-review-skills-upstream-evaluation.md).
 
-## Scope / Non-goals
+## Scope
 
 - In scope: pin + bootstrap + vendored tree under `.agents/trust-skills/`;
   advisory workflow legs; AGENTS.md orchestration bullets; `.ssot.yaml`
@@ -84,7 +84,7 @@ the conorbronsdon URLs (done in this PR). Acceptance: AGENTS.md < 200 lines /
 < 25,000 bytes (context-health report stays green or the buffer is extracted
 link-out as context-health recommends).
 
-## Acceptance (global)
+## Acceptance
 
 A1. `tmp/conorbronsdon-agent-skills` never committed; clone re-derived from
 pin, not copied from `tmp/`.
