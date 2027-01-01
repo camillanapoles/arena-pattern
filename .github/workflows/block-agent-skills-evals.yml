@@ -1,0 +1,53 @@
+name: block-agent-skills-evals
+
+# Lego block (ADR 0006/0007): the agent-skills offline gate. Reusable
+# workflow; callers are agent-skills.yml (push to main, the block build is
+# green there) and pr-gate.yml (PRs, only when the plan matrix says
+# agent-skills inputs changed). Everything needed is committed in this repo
+# (.agents/agent-skills/ + .agents/agent-skills.version), so there is NO
+# download and NO cache at gate time — the corpus IS the artifact, and the
+# sha256 manifest printed by scripts/bootstrap-agent-skills.sh is the review
+# surface for corpus updates. The Tier-2 suite is deterministic (trigger /
+# routing, no model calls); it runs in seconds.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Corpus integrity vs pin
+        run: |
+          PIN_TAG="$(sed -n '1p' .agents/agent-skills.version | tr -d '[:space:]')"
+          PIN_COMMIT="$(sed -n 's/^commit:[[:space:]]*//p' .agents/agent-skills.version | tr -d '[:space:]')"
+          EXPECT="${PIN_TAG#v}"
+          echo "pin: tag=$PIN_TAG commit=$PIN_COMMIT expected plugin.json version=$EXPECT"
+          test -f .agents/agent-skills/LICENSE || { echo "vendored corpus missing (run scripts/bootstrap-agent-skills.sh)"; exit 1; }
+          grep -q "\"version\": \"$EXPECT\"" .agents/agent-skills/plugin.json || { echo "plugin.json version does not match the pin — corpus/pin drift"; exit 1; }
+
+      - name: Upstream offline validators
+        working-directory: .agents/agent-skills
+        run: |
+          set -e
+          for v in validate-versions validate-skills validate-commands validate-reference-links validate-artifact-paths validate-plugin-manifest; do
+            echo "=== $v ==="
+            node "scripts/$v.js"
+          done
+
+      - name: Tier-2 evals (rank-1 floor 95%)
+        working-directory: .agents/agent-skills
+        run: |
+          set -o pipefail
+          node scripts/run-evals.js --min-rank1 95 | tee "$GITHUB_STEP_SUMMARY"
