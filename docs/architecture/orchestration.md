@@ -49,8 +49,8 @@ flowchart TD
     PLAN2 --> CALLER3["agent-skills.yml"]
     LDGATE --> PLAN2
     CALLER1 & CALLER2 & CALLER3 --> BUNDLE["Living Docs bundle — the sole memory<br/>constitution → ADRs → issues → code"]
-    subgraph CADENCE["Cadence loops (advisory; manual/on-demand until a cron workflow is ratified)"]
-      WEEKLY["repo-health sweep / release rounds"] --> BUNDLE
+    subgraph CADENCE["Cadence loops (advisory; weekly-health.yml Mon 07:21 UTC + on-demand)"]
+      WEEKLY["weekly-health.yml: corpus integrity + Tier-2 heartbeat + advisory reports + pin freshness"] --> BUNDLE
       CLOSE["milestone close → decision-review<br/>vs ADR review horizons"] --> BUNDLE
       EVALCH["eval-harness or eval-claiming PR → eval-integrity audit<br/>(verdict reported in PR, never blocks)"] --> BUNDLE
       PUB["publishing numbers → claim-check"] --> BUNDLE
@@ -82,9 +82,10 @@ flowchart TD
   upstream root `AGENTS.md`/`CLAUDE.md`, upstream `session-management`
   (second memory home — rejected), ClawHub publishing, marketplace
   install.
-- **Weekly cadence** is drawn for completeness; it stays manual/on-demand
-  until a scheduled workflow is ratified (open question in research
-  0011).
+- **Weekly cadence** is implemented by `.github/workflows/weekly-health.yml`
+  (Mondays 07:21 UTC, `workflow_dispatch` too): integrity re-vendor+diff,
+  Tier-2 heartbeat, advisory reports, pin-freshness note; drift opens one
+  tracking issue and never merges (ADR 0008 addendum 2027-01-01).
 
 ## Failure modes and where they land
 

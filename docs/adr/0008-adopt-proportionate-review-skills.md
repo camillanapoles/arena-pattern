@@ -113,3 +113,29 @@ commit (the upstream has no tags):
   decision-review addendum appended to ADR 0005; eval-integrity addendum
   appended to research 0010 (VERDICT: valid as adoption gate, not benchmark
   evidence). Fallback checker OK.
+
+## Addendum (2027-01-01) — weekly cadence adopted (owner directive "fix all")
+
+Decision-review protocol applied to the open cadence question carried in
+research 0011 (whether the weekly repo-health/drift loop needed separate
+ratification). Original assumption: the loop could stay manual without
+drift going silent. Current evidence: the corpora are vendored and
+sha256-manifested (bootstraps verified byte-identical on re-vendor);
+upstream runs its own weekly drift CI; the owner's 2027-01-01 directive
+("fix all") explicitly authorizes closing the remaining residuals, this one
+included; the failure mode of a cron here is bounded (read-only, one
+tracking issue on integrity failure, no merge/push).
+
+**Recommendation: adopt the weekly loop.** Implemented as
+`.github/workflows/weekly-health.yml` (Mon 07:21 UTC + `workflow_dispatch`):
+corpus integrity (re-vendor + `git diff`, opens ONE tracking issue on
+drift), Tier-2 heartbeat (`--min-rank1 95`), the three advisory reports
+into the job summary, and pin-freshness vs upstream (informational, never
+auto-bumps). Explicitly rejected: leaving the loop manual; failing the
+weekly workflow on drift (report via issue instead); any auto-bump or
+auto-merge. **Smallest reversible next step / rollback:** delete the
+workflow (or disable the schedule) — no other state exists. **Cost of
+waiting:** upstream changes surface only when someone remembers. **Owner:**
+arena-pattern maintainers. **Next review:** 2027-02-01; trigger for early
+review: any weekly-health issue opened or a pin bump.
+Historical record above is unchanged.
