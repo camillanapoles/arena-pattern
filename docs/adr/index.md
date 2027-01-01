@@ -11,3 +11,5 @@ listing plus each record's `status` / `superseded_by` frontmatter.
 * [0004 — Adopt GSD Path, Atlas, and Browser pinned and bootstrap-installed](0004-adopt-gsd-path-atlas-and-browser-pinned-and-bootstrap-installed.md) - Accepted
 * [0005 — Compose the five GSD projects sequentially and govern continuous use](0005-compose-the-five-gsd-projects-sequentially-and-govern-continuous-use.md) - Accepted
 * [0006 — Lego-block PR automation with sha256 cache and opt-in automerge](0006-lego-block-pr-automation-with-sha256-cache-and-opt-in-automerge.md) - Accepted
+* [0007 — Adopt addyosmani/agent-skills as the engineering-workflow layer](0007-adopt-agent-skills-as-workflow-layer.md) - Accepted
+* [0008 — Adopt proportionate-review skills as an advisory layer](0008-adopt-proportionate-review-skills.md) - Accepted

@@ -124,6 +124,36 @@ updated-in-place comment carries the verdict. Never bypass the gate;
 merge happens automatically only with the per-PR `automerge` label.
 Bump a pin → move its `lib/<name>@<version>` tag in the same change.
 
+## Orchestration — layer boundaries (ADRs 0007/0008)
+
+The automatic workflow harness (diagram: `docs/architecture/orchestration.md`).
+Three layers, one owner each; **no layer routes another** — the user (slash
+command or GSD phase) is the only orchestrator:
+
+1. **Living Docs** — sole memory & record gate (`docs/`). Decisions and
+   evidence land here or they do not exist.
+2. **GSD** — execution state and continuous-use rules (above).
+3. **agent-skills corpora** — phase content and audits only, vendored +
+   pinned, never edited in place, loaded lazily (1–2 per task):
+   - `.agents/agent-skills/` (pin `0.6.22`, ADR 0007) — lifecycle skills,
+     commands, personas. Personas fan out only inside `/ship` (routine code)
+     and merge into one verdict; for **high-stakes** changes (auth, CI,
+     dependencies, deploy, publish) use `.agents/trust-skills/code-review`
+     instead: exact-commit packet, two independent reviewers from different
+     model families + lenses, receipt bound to HEAD.
+   - `.agents/trust-skills/` (pin `da16959…`, ADR 0008) — proportionate-
+     review audits, advisory-only, reports/records only, never blocks,
+     never self-invokes: `decision-review` (milestone close — review every
+     Accepted ADR whose horizon elapsed), `eval-integrity` (any PR with an
+     eval claim), `ssot-check` (value-copy drift, report-only),
+     `repo-health` + `context-health` (periodic), `claim-check` /
+     `recover` / `skill-creator` (on demand).
+4. **Refresh corpora only via their bootstraps**
+   (`scripts/bootstrap-agent-skills.sh`, `scripts/bootstrap-trust-skills.sh`);
+   bump the pin in the same change. Upstream hooks/root AGENTS.md stay
+   unwired; upstream `session-management` is rejected — cross-session
+   memory lives in Living Docs + GSD Pi, never in a parallel `state/` home.
+
 ## Hard rules
 
 1. **Docs-first for material decisions.** An expensive-to-reverse choice

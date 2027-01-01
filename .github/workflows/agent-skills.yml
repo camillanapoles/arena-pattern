@@ -1,0 +1,17 @@
+name: agent-skills
+
+# Push-to-main caller of the agent-skills lego block (ADR 0006/0007).
+# PRs are gated by pr-gate.yml, which calls the same block only when its
+# inputs changed. The block is offline and cacheless: the vendored corpus
+# in .agents/agent-skills/ is the artifact it verifies.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    uses: ./.github/workflows/block-agent-skills-evals.yml

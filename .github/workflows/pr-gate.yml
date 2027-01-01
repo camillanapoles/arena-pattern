@@ -1,11 +1,14 @@
 name: pr-gate
 
 # PR monitoring + gate (ADR 0006): plan (changed-only matrix) -> lego
-# blocks (living-docs / gsd-pins, only when their inputs changed) ->
-# gate (single verdict comment, updated in place) -> automerge opt-in
-# (label `automerge`, same-repo non-draft PRs only, merge commit).
-# Blocks are built from green main and reused via sha256-keyed caches;
-# this workflow itself is the required status check to protect main with.
+# blocks (living-docs / gsd-pins / agent-skills, only when their inputs
+# changed) -> gate (single verdict comment, updated in place) -> automerge
+# opt-in (label `automerge`, same-repo non-draft PRs only, merge commit).
+# Blocks are built from green main and reused via sha256-keyed caches
+# (agent-skills is cacheless — the corpus is committed); this workflow
+# itself is the required status check to protect main with.
+# Advisory legs (ssot-check / context-health, ADR 0008) report only:
+# they always succeed, never feed the verdict, and never edit files.
 
 on:
   pull_request:
@@ -25,9 +28,13 @@ jobs:
     outputs:
       living_docs: ${{ steps.matrix.outputs.living_docs }}
       gsd: ${{ steps.matrix.outputs.gsd }}
+      agent_skills: ${{ steps.matrix.outputs.agent_skills }}
+      ssot_check: ${{ steps.matrix.outputs.ssot_check }}
+      context_health: ${{ steps.matrix.outputs.context_health }}
       files: ${{ steps.matrix.outputs.files }}
       ld_pin: ${{ steps.matrix.outputs.ld_pin }}
       gsd_pins: ${{ steps.matrix.outputs.gsd_pins }}
+      as_pin: ${{ steps.matrix.outputs.as_pin }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,7 +48,7 @@ jobs:
         run: |
           CHANGED="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
           echo "changed files:"; echo "$CHANGED"
-          LD=false; GSD=false; COUNT=0
+          LD=false; GSD=false; AS=false; SSOT=false; CTX=false; COUNT=0
           while IFS= read -r f; do
             [ -z "$f" ] && continue
             COUNT=$((COUNT + 1))
@@ -52,13 +59,25 @@ jobs:
               scripts/bootstrap-gsd.sh|scripts/verify-gsd.sh|.agents/gsd-*.version) GSD=true ;;
             esac
             case "$f" in
-              .github/workflows/*) LD=true; GSD=true ;;
+              .agents/agent-skills.version|scripts/bootstrap-agent-skills.sh|.agents/agent-skills/*|.github/workflows/block-agent-skills-evals.yml|.github/workflows/agent-skills.yml) AS=true ;;
+            esac
+            case "$f" in
+              docs/*|AGENTS.md|README.md|CLAUDE.md|.ssot.yaml|scripts/check-ssot.py|.agents/skills/*|.agents/living-docs.version) SSOT=true ;;
+            esac
+            case "$f" in
+              AGENTS.md|CLAUDE.md|.agents/skills/*|.agents/agent-skills/*|.agents/agent-skills.version|scripts/bootstrap-agent-skills.sh|.agents/trust-skills/*|.agents/trust-skills.version|scripts/bootstrap-trust-skills.sh|scripts/report-context-health.py) CTX=true ;;
+            esac
+            case "$f" in
+              .github/workflows/*) LD=true; GSD=true; AS=true; CTX=true ;;
             esac
           done <<< "$CHANGED"
           # Floor: the living-docs block is cheap; never run zero blocks.
-          if [ "$LD" = false ] && [ "$GSD" = false ]; then LD=true; fi
+          if [ "$LD" = false ] && [ "$GSD" = false ] && [ "$AS" = false ]; then LD=true; fi
           echo "living_docs=$LD" >> "$GITHUB_OUTPUT"
           echo "gsd=$GSD" >> "$GITHUB_OUTPUT"
+          echo "agent_skills=$AS" >> "$GITHUB_OUTPUT"
+          echo "ssot_check=$SSOT" >> "$GITHUB_OUTPUT"
+          echo "context_health=$CTX" >> "$GITHUB_OUTPUT"
           echo "files=$COUNT" >> "$GITHUB_OUTPUT"
           echo "ld_pin=$(head -n 1 .agents/living-docs.version | tr -d '[:space:]')" >> "$GITHUB_OUTPUT"
           PINS=""
@@ -66,6 +85,7 @@ jobs:
             PINS="$PINS $t@$(head -n 1 ".agents/gsd-$t.version" | tr -d '[:space:]')"
           done
           echo "gsd_pins=$PINS" >> "$GITHUB_OUTPUT"
+          echo "as_pin=$(head -n 1 .agents/agent-skills.version | tr -d '[:space:]')" >> "$GITHUB_OUTPUT"
 
   living-docs:
     name: living-docs block
@@ -79,9 +99,39 @@ jobs:
     if: needs.plan.outputs.gsd == 'true'
     uses: ./.github/workflows/block-gsd-pins.yml
 
+  agent-skills:
+    name: agent-skills block
+    needs: plan
+    if: needs.plan.outputs.agent_skills == 'true'
+    uses: ./.github/workflows/block-agent-skills-evals.yml
+
+  ssot-check:
+    name: ssot-check (advisory)
+    needs: plan
+    if: needs.plan.outputs.ssot_check == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Advisory .ssot.yaml drift report (never fails the gate)
+        run: python3 scripts/check-ssot.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+  context-health:
+    name: context-health (advisory)
+    needs: plan
+    if: needs.plan.outputs.context_health == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Advisory instruction-budget report (never fails the gate)
+        run: python3 scripts/report-context-health.py | tee -a "$GITHUB_STEP_SUMMARY"
+
   gate:
     name: gate
-    needs: [plan, living-docs, gsd]
+    needs: [plan, living-docs, gsd, agent-skills, ssot-check, context-health]
     # A plan cancelled by concurrency supersession must not flicker the
     # verdict comment to FAIL — the surviving run owns the comment.
     if: always() && needs.plan.result != 'cancelled'
@@ -93,12 +143,19 @@ jobs:
     env:
       LD_RESULT: ${{ needs.living-docs.result }}
       GSD_RESULT: ${{ needs.gsd.result }}
+      AS_RESULT: ${{ needs.agent-skills.result }}
+      SSOT_RESULT: ${{ needs.ssot-check.result }}
+      CTX_RESULT: ${{ needs.context-health.result }}
       PLAN_RESULT: ${{ needs.plan.result }}
       LD_RUN: ${{ needs.plan.outputs.living_docs }}
       GSD_RUN: ${{ needs.plan.outputs.gsd }}
+      AS_RUN: ${{ needs.plan.outputs.agent_skills }}
+      SSOT_RUN: ${{ needs.plan.outputs.ssot_check }}
+      CTX_RUN: ${{ needs.plan.outputs.context_health }}
       FILES: ${{ needs.plan.outputs.files }}
       LD_PIN: ${{ needs.plan.outputs.ld_pin }}
       GSD_PINS: ${{ needs.plan.outputs.gsd_pins }}
+      AS_PIN: ${{ needs.plan.outputs.as_pin }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - name: Verdict + single PR comment
@@ -106,7 +163,8 @@ jobs:
         with:
           script: |
             const bad = (r) => r === 'failure' || r === 'cancelled';
-            const verdict = (bad(process.env.PLAN_RESULT) || bad(process.env.LD_RESULT) || bad(process.env.GSD_RESULT)) ? 'FAIL' : 'PASS';
+            const advisory = (r) => r === 'failure' || r === 'cancelled' ? 'findings (advisory — never blocks)' : (r || 'skipped');
+            const verdict = (bad(process.env.PLAN_RESULT) || bad(process.env.LD_RESULT) || bad(process.env.GSD_RESULT) || bad(process.env.AS_RESULT)) ? 'FAIL' : 'PASS';
             const icon = verdict === 'PASS' ? '✅' : '❌';
             const row = (name, run, result, tags) =>
               `| ${name} | ${run === 'true' ? 'ran' : 'skipped (inputs unchanged)'} | ${result} | ${tags} |`;
@@ -120,11 +178,14 @@ jobs:
               '|---|---|---|---|',
               row('living-docs', process.env.LD_RUN, process.env.LD_RESULT, `living-docs@${process.env.LD_PIN}`),
               row('gsd-pins', process.env.GSD_RUN, process.env.GSD_RESULT, process.env.GSD_PINS.trim()),
+              row('agent-skills', process.env.AS_RUN, process.env.AS_RESULT, `agent-skills@${process.env.AS_PIN}`),
+              `| ssot-check (advisory) | ${process.env.SSOT_RUN === 'true' ? 'ran' : 'skipped (inputs unchanged)'} | ${advisory(process.env.SSOT_RESULT)} | advisory only — never blocks |`,
+              `| context-health (advisory) | ${process.env.CTX_RUN === 'true' ? 'ran' : 'skipped (inputs unchanged)'} | ${advisory(process.env.CTX_RESULT)} | advisory only — never blocks |`,
               '',
               `Run: ${process.env.RUN_URL}`,
               verdict === 'PASS'
-                ? 'Gate green. With the `automerge` label on a same-repo, non-draft PR, this merges automatically (merge commit).'
-                : 'Gate red — fix the failing block above; this comment updates in place on the next run.',
+                ? 'Gate green. With the `automerge` label on a same-repo, non-draft PR, this merges automatically (merge commit). Advisory legs report only.'
+                : 'Gate red — fix the failing block above; this comment updates in place on the next run. Advisory legs are never the cause of FAIL.',
               '',
             ].join('\n');
             const { owner, repo } = context.repo;
