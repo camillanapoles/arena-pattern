@@ -1,0 +1,32 @@
+# arena-pattern .ssot.yaml — approved by the owner 2027-01-01 (issue 0009, S3).
+#
+# Discovery result (grep over README.md, AGENTS.md, CLAUDE.md, docs/, .agents/*.version):
+#   - Living surfaces (README, AGENTS.md, docs/architecture/) carry ZERO restated
+#     version pins, by design ("nothing restates the pin").
+#     => no facts to track there.
+#   - Dated research/ADR/issue records restate versions INTENTIONALLY (snapshots).
+#     Tracking them would false-positive on every pin bump. Excluded on purpose.
+#   - The only real copies are the vendored .agents/skills/*/SKILL.md frontmatter
+#     versions, which mirror .agents/living-docs.version and drift = stale vendored tree.
+#     (okf-knowledge-format is EXCLUDED: its "0.1" is the OKF format version, not ours.)
+#   - GSD pins have no prose copies anywhere: nothing to track.
+
+facts:
+  - name: living-docs-version
+    type: string
+    note: >-
+      Canonical is the single-home pin .agents/living-docs.version (value there is
+      "v0.43.0"; patterns capture with or without the leading v). Copies are
+      frontmatter "version:" lines inside the vendored, read-only skills tree,
+      refreshed by scripts/bootstrap-living-docs.sh --refresh-skills. A mismatch here
+      means the vendored skills are stale, NOT that the pin should change.
+    canonical:
+      file: .agents/living-docs.version
+      pattern: '^v?(\d+\.\d+\.\d+)'
+    copies:
+      - file: .agents/skills/living-docs/SKILL.md
+        pattern: '^version:\s*"(\d+\.\d+\.\d+)"'
+      - file: .agents/skills/living-docs-drift/SKILL.md
+        pattern: '^version:\s*"(\d+\.\d+\.\d+)"'
+      - file: .agents/skills/research-artifacts/SKILL.md
+        pattern: '^version:\s*"(\d+\.\d+\.\d+)"'

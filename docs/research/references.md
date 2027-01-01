@@ -46,7 +46,7 @@ NPM package `@opengsd/gsd-pi`. **GSD Pi local-first coding agent binary (gsd)**.
 ADDY OSMANI (addyosmani). **agent-skills — production-grade engineering skills for AI coding agents**: lifecycle skills (DEFINE→SHIP), personas, commands, and an in-repo eval framework. Available at: https://github.com/addyosmani/agent-skills. Accessed on: 2027-01-01.
 — cited in: [0010-agent-skills-upstream-evaluation](0010-agent-skills-upstream-evaluation.md)
 
-ADDY OSMANI (addyosmani). **agent-skills pinned tag v0.6.22**: MIT-licensed release evaluated for adoption; identity verified via the GitHub API. Available at: https://github.com/addyosmani/agent-skills/releases/tag/v0.6.22. Accessed on: 2027-01-01.
+ADDY OSMANI (addyosmani). **agent-skills pinned tag 0.6.22**: MIT-licensed release evaluated for adoption; identity verified via the GitHub API. Available at: https://github.com/addyosmani/agent-skills/releases/tag/0.6.22. Accessed on: 2027-01-01.
 — cited in: [0010-agent-skills-upstream-evaluation](0010-agent-skills-upstream-evaluation.md)
 
 ADDY OSMANI (addyosmani). **agent-skills — orchestration patterns**: user-command-as-orchestrator, persona fan-out with single merge, sequential user-driven pipeline, research isolation. Available at: https://github.com/addyosmani/agent-skills/blob/main/references/orchestration-patterns.md. Accessed on: 2027-01-01.

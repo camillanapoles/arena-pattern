@@ -1,7 +1,7 @@
 ---
 type: Research
 title: addyosmani/agent-skills upstream evaluation
-description: Evidence-backed evaluation of addyosmani/agent-skills v0.6.22 — what it ships, how it was verified offline, how it composes with the GSD stack and Living Docs, and the risks and costs of adopting it.
+description: Evidence-backed evaluation of addyosmani/agent-skills 0.6.22 — what it ships, how it was verified offline, how it composes with the GSD stack and Living Docs, and the risks and costs of adopting it.
 status: Accepted
 tags: [agent-skills, evaluation, orchestration, upstream]
 timestamp: 2027-01-01T00:00:00Z
@@ -20,7 +20,7 @@ this template — on top of the GSD execution stack and the Living Docs memory
 ## Method
 
 On 2027-01-01, in this environment: cloned the upstream repository
-`--depth 1` (tag `v0.6.22`, HEAD `2026-12-30` push) into `tmp/agent-skills/`
+`--depth 1` (tag `0.6.22`, HEAD `2026-12-30` push) into `tmp/agent-skills/`
 — **isolated, never committed**: its `.git/` was removed and `tmp/` is
 excluded via `.git/info/exclude` (local-only, not tracked), so `git status`
 stays clean and no part of the clone can be pushed. The evaluation counted
@@ -134,6 +134,11 @@ enforce fan-out-only merging in review discipline; silent eval regression →
   meta-skill a second time on hosts that route skills natively. Consequence:
   the integration must not wire that hook; it stays available for hosts
   without native routing only. Do not copy upstream `AGENTS.md`/`CLAUDE.md`.
+- Symptom: the tag and release are named `0.6.22` — bare, without the `v`
+  prefix assumed in the first pass (`git ls-remote --tags` shows `0.6.22`;
+  the GitHub release API confirms tag `0.6.22`, published 2026-12-30;
+  `releases/tag/v0.6.22` is a 404). Consequence: references corrected in
+  the same change; the pin and the bootstrap carry the bare `0.6.22`.
 
 ## Implications
 
@@ -163,7 +168,7 @@ enforce fan-out-only merging in review discipline; silent eval regression →
 # References
 
 [1] [addyosmani/agent-skills — repository](https://github.com/addyosmani/agent-skills). Available at: https://github.com/addyosmani/agent-skills. Accessed on: 2027-01-01.
-[2] [addyosmani/agent-skills — pinned tag v0.6.22](https://github.com/addyosmani/agent-skills/releases/tag/v0.6.22). Available at: https://github.com/addyosmani/agent-skills/releases/tag/v0.6.22. Accessed on: 2027-01-01.
+[2] [addyosmani/agent-skills — pinned tag 0.6.22](https://github.com/addyosmani/agent-skills/releases/tag/0.6.22). Available at: https://github.com/addyosmani/agent-skills/releases/tag/0.6.22. Accessed on: 2027-01-01.
 [3] [agent-skills — skill catalog and commands (README)](https://github.com/addyosmani/agent-skills#commands). Available at: https://github.com/addyosmani/agent-skills#commands. Accessed on: 2027-01-01.
 [4] [agent-skills — orchestration patterns reference](https://github.com/addyosmani/agent-skills/blob/main/references/orchestration-patterns.md). Available at: https://github.com/addyosmani/agent-skills/blob/main/references/orchestration-patterns.md. Accessed on: 2027-01-01.
 [5] [agent-skills — evals README (Tier 1/2/3)](https://github.com/addyosmani/agent-skills/blob/main/evals/README.md). Available at: https://github.com/addyosmani/agent-skills/blob/main/evals/README.md. Accessed on: 2027-01-01.

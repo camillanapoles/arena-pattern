@@ -1,7 +1,7 @@
 ---
 type: ADR
 title: Adopt addyosmani/agent-skills as the engineering-workflow layer
-description: Adds agent-skills v0.6.22 as a pinned, vendored corpus supplying phase content and review personas for the GSD stack, kept out of the memory layer and gated by a sha-keyed eval block.
+description: Adds agent-skills 0.6.22 as a pinned, vendored corpus supplying phase content and review personas for the GSD stack, kept out of the memory layer and gated by a sha-keyed eval block.
 status: Proposed
 tags: [agent-skills, gsd, orchestration, vendoring]
 timestamp: 2027-01-01T00:00:00Z
@@ -22,7 +22,7 @@ home per fact) and the five GSD tools (Atlas orients, Path governs milestones,
 Core executes, Pi standalone sessions, Browser verifies). Neither ships
 *senior-engineering process content*: what spec to write, how to review, when
 to TDD, how to ship safely. A 2027-01-01 evaluation cloned `addyosmani/agent-skills`
-`v0.6.22` in isolation (`tmp/`, never committed) and executed its own gates:
+`0.6.22` in isolation (`tmp/`, never committed) and executed its own gates:
 Tier-2 evals 172/172 green, rank-1 routing 100%, all validators passing,
 26 skills + 5 personas + 10 commands, MIT license. The environment has no
 agent-harness plugins of its own; the pin-and-vendor discipline already

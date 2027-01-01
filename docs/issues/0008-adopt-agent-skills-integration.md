@@ -17,7 +17,7 @@ in [research 0010](../research/0010-agent-skills-upstream-evaluation.md).
 
 ### Scope
 
-- Included: (1) `.agents/agent-skills.version` pin (tag `v0.6.22` + commit)
+- Included: (1) `.agents/agent-skills.version` pin (tag `0.6.22` + commit)
   and `scripts/bootstrap-agent-skills.sh` re-vendoring the pinned git tag
   into `.agents/agent-skills/` (or the agreed harness-neutral path),
   excluding upstream CI/tests, with a printed manifest for review; (2)
@@ -45,7 +45,7 @@ all rejected there for the reasons recorded.
 
 ### Acceptance
 
-- A1: `.agents/agent-skills.version` exists, carries tag `v0.6.22` and the
+- A1: `.agents/agent-skills.version` exists, carries tag `0.6.22` and the
   commit, and `scripts/bootstrap-agent-skills.sh` reproduces the vendored
   corpus deterministically on a clean checkout (rerun is idempotent;
   `git status` clean afterwards except the intended new files).
