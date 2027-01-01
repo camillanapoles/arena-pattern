@@ -107,3 +107,36 @@ this ADR, research 0007, issue 0005, constitution Amendment 4, glossary.
 [2] [GSD Path — open-gsd/gsd-path](https://github.com/open-gsd/gsd-path). Available at: https://github.com/open-gsd/gsd-path. Accessed on: 2026-12-29.
 [3] [GSD Atlas — open-gsd/gsd-atlas](https://github.com/open-gsd/gsd-atlas). Available at: https://github.com/open-gsd/gsd-atlas. Accessed on: 2026-12-29.
 [4] [GSD Browser — open-gsd/gsd-browser](https://github.com/open-gsd/gsd-browser). Available at: https://github.com/open-gsd/gsd-browser. Accessed on: 2026-12-29.
+
+## Review (as of 2027-01-01)
+
+Reviewed with `decision-review` (trust-skills corpus,
+[ADR 0008](0008-adopt-proportionate-review-skills.md)). Review cutoff:
+2027-01-01T00:00Z. Only records available at decision time (2026-12-29)
+plus today's observable evidence were used. **Recommendation: keep —
+re-check at the next horizon.**
+
+| Assumption (at decision) | Prediction | Metric / window | Observed (2027-01-01) | Implication |
+|---|---|---|---|---|
+| The loop is adopted as written in `AGENTS.md` | every activity exercises Atlas→Path→Core→Pi→Browser in order | skip-silently rate per activity | Not measurable here: this template has not yet generated a child project; zero recorded silent skips in this repo; research 0009 audit found the ritual intact | too early — do not score failure |
+| Pin-vs-installed verification catches drift | matrix prints OK/MISSING/MISMATCH and CI enforces | `scripts/verify-gsd.sh`; `gsd-pins` CI | Re-run today: all five GSD tools + living-docs report MISSING in this sandbox (clean replication pattern holds; nothing generated in the index), none MISMATCH — exactly the designed behavior; CI remains the place where the full-install matrix runs (issue 0003 residual) | on track |
+| Clean `main` survives automation | no generated tree ever committed | `git ls-tree` on main; pr-gate blocks | Holds through the 2026-12-30/2027-01-01 adoption PRs: vendored corpora are pinned snapshots, `tmp/` clones never tracked (`.git/info/exclude` line 9), zero GSD/Living Docs install trees committed | on track |
+| Browser evidence required for UI work pays off | no UI change merges without it | none observable in this repo yet (no UI code) | No UI activity to observe; obligation stands in the rules | inconclusive |
+
+**Process quality:** sound — sequence argued from per-tool surveys (research
+0002–0007), single-home pins, CI enforcement, recorded skip discipline.
+**Outcome quality:** insufficient population (n≈1 template, 0 child projects)
+and the pre-registered horizon (first template release, after issue 0003
+residuals land) has not arrived.
+
+**Smallest reversible next step:** apply this same addendum discipline to
+the first generated child project — run `verify-gsd.sh` there and record the
+matrix in that project's first issue, instead of changing the sequence now.
+**Cost of waiting:** confidence stays anecdotal; nothing becomes harder to
+change later. **Owner:** arena-pattern maintainers. **Next review:**
+2027-02-01 or the first child-project release, whichever is later; trigger
+for early review: any silent skip recorded, any MISMATCH in CI, or issue
+0003 residuals closing. **Newly proposed thresholds (labelled):** treat two
+recorded silent skips in two different child projects as the signal to
+revisit the sequence (proposed today, not in force). Historical record
+above is unchanged.

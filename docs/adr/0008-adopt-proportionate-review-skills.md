@@ -2,7 +2,7 @@
 type: ADR
 title: Adopt proportionate-review skills as an advisory layer
 description: Adds the conorbronsdon/agent-skills proportionate-review collection (decision-review, eval-integrity, ssot-check required; code-review, repo-health, context-health recommended; claim-check, recover, skill-creator optional) as a pinned, advisory-only layer; session-management rejected.
-status: Proposed
+status: Accepted
 tags: [agent-skills, automation, orchestration, ssot, vendoring]
 timestamp: 2027-01-01T00:00:00Z
 ---
@@ -11,9 +11,10 @@ timestamp: 2027-01-01T00:00:00Z
 
 ## Status
 
-Proposed — recording the evaluated choice for owner ratification; tracked by
-[issue 0009](../issues/0009-adopt-proportionate-review-integration.md). Evidence
-and per-skill judgment in
+Accepted (ratified 2027-01-01 by owner directive to build the full automatic
+workflow harness; delivery tracked by
+[issue 0009](../issues/0009-adopt-proportionate-review-integration.md), now closed).
+Evidence and per-skill judgment in
 [research 0011](../research/0011-proportionate-review-skills-upstream-evaluation.md).
 
 ## Context
@@ -100,7 +101,15 @@ commit (the upstream has no tags):
   (dated snapshots, targets) → manifest `note:` fields and reviewer judgment;
   context-health estimates are not proof of truncation → always labelled
   advisory.
-- Validation: fallback checker green; on ratification, issue 0009 lands S1
-  pin+bootstrap, S2 advisory workflow legs, S3 `.ssot.yaml` discovery
-  proposal (owner-approved), S4 smoke (one decision-review addendum over an
-  existing Accepted ADR, e.g. ADR 0005's review horizon).
+- Delivery note (2027-01-01): delivered — pin `.agents/trust-skills.version`
+  (commit `da169592a09675183638ba82963025730d79eef3`, no upstream tags) +
+  `scripts/bootstrap-trust-skills.sh` (vendored `.agents/trust-skills/`,
+  adopted skills only; `session-management` and 8 other skills excluded;
+  LICENSE kept; sha256 manifest; idempotent). Advisory legs `ssot-check` /
+  `context-health` report-only in `pr-gate.yml` (`continue-on-error`,
+  excluded from the verdict); `.ssot.yaml` owner-approved (one fact, three
+  copies, all match — `scripts/check-ssot.py --strict` clean); context-health
+  report clean (AGENTS.md 9,819 B / 181 L after the orchestration section);
+  decision-review addendum appended to ADR 0005; eval-integrity addendum
+  appended to research 0010 (VERDICT: valid as adoption gate, not benchmark
+  evidence). Fallback checker OK.

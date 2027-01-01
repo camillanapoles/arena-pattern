@@ -7,3 +7,4 @@ the same change as any structural change.
 * [System context](context.md) - component
 * [GSD stack sequential flow](gsd-stack.md) - component
 * [PR automation flow](pr-automation.md) - component
+* [Automatic workflow harness (orchestration)](orchestration.md) - component

@@ -176,3 +176,29 @@ enforce fan-out-only merging in review discipline; silent eval regression →
 [7] [agent-skills — skill anatomy and authoring contract](https://github.com/addyosmani/agent-skills/blob/main/docs/skill-anatomy.md). Available at: https://github.com/addyosmani/agent-skills/blob/main/docs/skill-anatomy.md. Accessed on: 2027-01-01.
 [8] [agent-skills — comparison with Superpowers and Matt Pocock's skills](https://github.com/addyosmani/agent-skills/blob/main/docs/comparison.md). Available at: https://github.com/addyosmani/agent-skills/blob/main/docs/comparison.md. Accessed on: 2027-01-01.
 [9] [skills CLI — npx skills add](https://github.com/vercel-labs/skills). Available at: https://github.com/vercel-labs/skills. Accessed on: 2027-01-01.
+
+## Addendum (2027-01-01) — eval-integrity audit of the Tier-2 gate evidence
+
+Single-auditor pass over this note's "Tier-2: 172/172, rank-1 100%" claim,
+using the `eval-integrity` rubric (trust-skills corpus,
+[ADR 0008](../adr/0008-adopt-proportionate-review-skills.md)); no subagents
+(small surface, one scoring file). Evidence from the vendored `0.6.22`
+corpus at `.agents/agent-skills/` and today's re-run.
+
+| Dimension | Rating | Evidence |
+|---|---|---|
+| Pre-registration | PARTIAL | Cases are committed with the skills they test (`evals/cases/<name>.json`, "Every skill ships with an eval file" — `.agents/agent-skills/evals/README.md:191`; tag 0.6.22). Temporal ordering cannot be proven from a depth-1 clone; no separate pre-registration artifact exists. |
+| Contamination | PARTIAL (N/A for Tier 2) | Tier 2 is lexical TF-IDF, not a model (`evals/README.md:27-31`, `scripts/run-evals.js:6-19`) — prompt memorization is not a failure mode there. Tier 3 (behavioral, stochastic) remains contaminable-in-principle; unauditable here → treated as UNVERIFIED below. |
+| Holdout hygiene | PARTIAL | No holdout prompt set is published or withheld; the suite is public. For a CI regression gate this is acceptable by design (not a benchmark), not acceptable as model-quality proof. |
+| Judge validity | PRESENT (Tier 2) / UNVERIFIED (Tier 3) | No judge in Tier 2 — deterministic ranker (`scripts/run-evals.js:6-19`, re-run today: exit 0, 172/172, rank-1 100% 114/114). Tier 3 uses an `llm` grader with documented run-to-run variance (5/7, 2/7 fire rates, `evals/README.md:129`) — never run here, never in CI by upstream design. |
+| Statistical honesty | PARTIAL (+ ad-hoc bound) | Upstream reports point estimates, no CIs anywhere in tooling or docs. Ad hoc here: with n=114 rank-1 positives, 114/114 passes, Wilson one-sided 95% lower bound = **0.9674** — the 95% floor survives sampling uncertainty; `--min-rank1 95` is therefore a sound gate, not a lucky draw. Aggregation is binary per-case; pass@k/pass^k not applicable (deterministic). |
+| Reproducibility | PRESENT | Deterministic suite, no network, no model calls; pinned tag 0.6.22 (commit `abeb209c…`) vendored at `.agents/agent-skills/`; identical result from the isolated clone (research 0010 body) and from the vendored tree today (0m0.08s wall). Environment: Node v22.22.3 (local) — block pins `node-version: '22'`. |
+| Leaderboard exclusions & publish mechanics | PRESENT (by absence) | Upstream publishes no leaderboard and no public aggregate; the gate result is local CI evidence for this template, nothing more is claimed. docs/ never advertises a score. |
+
+**VERDICT: VALID AS ADOPTION GATE — NOT BENCHMARK EVIDENCE.** The claim
+"Tier-2 passes at 0.6.22" is real, deterministic, reproducible offline and
+statistically floor-safe (0.9674 > 0.95). It says nothing about behavioral
+skill quality; Tier-3 evidence remains absent and stays opt-in (tokens,
+stochastic). Any future PR that restates Tier-2 as model-quality evidence
+should be rejected under this note. Next re-audit: when the corpus pin next
+bumps (claim re-verified on the new pin) or if `--min-rank1` is lowered.

@@ -83,7 +83,56 @@ S2: CI lego block + pr-gate leg | files: `.github/workflows/block-agent-skills-e
 S3: orchestration docs | files: `AGENTS.md` (+ architecture view only if structure changes) | after: S1
 S4: smoke + outcome | files: this issue body | after: S2, S3
 
-### Outcome
+### Outcome (2027-01-01)
 
-(Pending — filled when the adoption lands. The `tmp/agent-skills/` clone is
-already verified disposable: `.git/` removed, `tmp/` excluded from tracking.)
+Implemented, with one acceptance item deliberately left open:
+
+- **S1 done.** Pin `.agents/agent-skills.version` (`0.6.22`, commit
+  `abeb209c43eb9fff62ab078d48c16d8d11d6257c`, source) + `scripts/bootstrap-agent-skills.sh`;
+  vendored corpus `.agents/agent-skills/` = 258 files / ~1.0 MB. Idempotent:
+  two consecutive re-vendors produce byte-identical trees
+  (`find … | sort | xargs sha256sum | sha256sum` = `0d8ae1c…` both times).
+  Excluded: upstream CI (`.github/`), `hooks/`, dev `docs/`, root meta
+  (`AGENTS.md`/`CLAUDE.md`/`CONTRIBUTING.md`), `*-test.*`. Kept as inert data
+  (needed for the upstream offline gate, never wired into host config):
+  plugin manifests + `.claude/.gemini/.codex-plugin/.claude-plugin/.agents/plugins`
+  command-parity dirs.
+- **S2 done (wiring reviewed + YAML-linted; first green observed in CI pending).**
+  `block-agent-skills-evals.yml` runs all six upstream validators + Tier-2
+  evals (`--min-rank1 95`), offline and cacheless — the corpus is committed,
+  so nothing is downloaded at gate time (deviation from the original
+  sha256-cache wording, recorded in ADR 0007). Wired as `pr-gate`
+  `agent_skills` leg (verdict-affecting) and push-main caller `agent-skills.yml`.
+  Local run from the vendored tree: validators 6/6 PASS; evals 172/172 PASS,
+  rank-1 100% (114/114), wall clock 0.08s; Wilson LB 0.9674 ≥ 0.95.
+- **S3 done.** `AGENTS.md` `## Orchestration — layer boundaries (ADRs 0007/0008)`
+  added (three layers, lazy loading, `/ship` fan-out-only persona rule,
+  high-stakes = trust-skills code-review). CLAUDE.md symlink intact.
+- **S4 partial — A6 residual.** No agent-harness runtime exists in this
+  sandbox (`command -v claude` empty; Node present). The deterministic half
+  of the smoke ran (all validators + Tier-2 EXECUTE the vendored skills'
+  routing corpus). The interactive `/agent-skills:spec→plan→build→test→review`
+  activation remains for a real harness — tracked together with issue
+  0003-class outside-sandbox verification; evidence to be pasted here then.
+
+Acceptance: A1 ✅ · A2 ✅-wiring (CI observation pending) · A3 ✅ · A4 ✅ (fallback
+checker; `living-docs check` binary pending, issue 0003) · A5 ✅ (`git ls-files | grep ^tmp/` = 0; exclude line 9 holds)
+· A6 ⏳ residual · A7 ✅ (rollback = delete pin + drop block call + `git rm -r .agents/agent-skills`
++ revert AGENTS.md section — restores pre-change state; documented, not destructively executed).
+
+### Troubleshoot log
+
+- Bootstrap test-exclusion regex silently kept 13 `*-test.js`: `find -regex`
+  is whole-path Emacs regex; groups need `\(\)` and alternation `\|`.
+  Fixed with `-regextype posix-extended`; corpus re-vendored; 0 test files remain.
+- Upstream tag is bare `0.6.22` (no `v`): first-pass docs assumed `v0.6.22`
+  (404 on `releases/tag/v0.6.22`). Records corrected; pin carries `0.6.22`.
+- `validate-versions`/`validate-commands` initially failed on missing
+  plugin manifests and `.claude`/`.gemini` command parity dirs — fixed by
+  vendoring those as inert data (see S1); all six validators now PASS.
+- Cacheless block: ADR 0006's sha-keyed cache fits downloaded artifacts;
+  in-repo vendored corpus has no download, so the block re-verifies content
+  directly every run. Deviation recorded in ADR 0007 (Decision §5).
+
+(The `tmp/agent-skills/` clone is disposable: `.git/` removed, `tmp/`
+excluded from tracking; adoption re-fetches from the pin.)

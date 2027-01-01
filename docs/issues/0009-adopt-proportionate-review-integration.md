@@ -100,9 +100,62 @@ binary available, else noted as residual under issue 0003).
 A7. All new records English; indexes + references updated; no direct edits to
 `.agents/skills/`.
 
+## Outcome (2027-01-01)
+
+All slices delivered 2027-01-01:
+
+- **S1 done.** Pin `.agents/trust-skills.version` (commit
+  `da169592a09675183638ba82963025730d79eef3`, source, retrieval date, no
+  upstream tags) + `scripts/bootstrap-trust-skills.sh`; vendored
+  `.agents/trust-skills/` (adopted 10 skills only; 24 files / ~540 KB;
+  LICENSE kept; sha256 manifest; idempotent re-vendor verified byte-identical;
+  `session-management` and all non-adopted upstream skills absent).
+- **S2 done (wiring reviewed + YAML-linted; first CI observation pending).**
+  pr-gate carries two report-only advisory legs (`continue-on-error: true`,
+  never feed the verdict): `ssot-check` (`scripts/check-ssot.py`, exit 0) and
+  `context-health` (`scripts/report-context-health.py`, exit 0). Both run
+  changed-only, summaries to the step log + PR comment shows them as
+  advisory-only rows.
+- **S3 done.** Owner-approved `.ssot.yaml` committed (one fact:
+  `living-docs-version`; canonical `.agents/living-docs.version` 0.43.0;
+  three vendored-skill copies — all `match`; `scripts/check-ssot.py --strict`
+  exit 0). Discovery excluded dated snapshots and the OKF format version on
+  purpose (see manifest header).
+- **S4 done.** `decision-review` addendum appended to ADR 0005 (historical
+  body unchanged; recommendation: keep; next review 2027-02-01 or first
+  child-project release). `eval-integrity` addendum appended to research
+  0010 (VERDICT: valid as adoption gate, not benchmark evidence; Tier-3
+  UNVERIFIED by design).
+- **S5 done.** `AGENTS.md` `## Orchestration` (ADRs 0007/0008) added —
+  now 181 lines / 9,819 bytes, inside the Claude preset; advisory
+  `report-context-health.py` green for root budgets. Architecture view
+  `docs/architecture/orchestration.md` added (+ index). research 0011 /
+  ADR 0008 / issue 0009 indexed; `references.md` carries the conorbronsdon
+  sources.
+
+Acceptance: A1 ✅ (`tmp/` excluded, clone untouched, pin re-derived) ·
+A2 ✅ (no required check added; advisory legs only) · A3 ✅ (approved
+manifest; conventions in `note:` field) · A4 ✅ (`session-management`
+absent; no `state/` created) · A5 ✅ (addendum exists; diff is additions-only) ·
+A6 ✅ (fallback checker OK, 41 files; `living-docs check` binary pending —
+issue 0003 residual) · A7 ✅ (English records; indexes/references updated;
+`.agents/skills/` untouched).
+
+Residuals: first `pr-gate` CI observation (both advisory legs +
+agent-skills verdict leg) and the `living-docs` binary check remain for the
+next PR / issue 0003 environment.
+
 ## Troubleshoot log
 
-- (none yet — to be filled during execution)
+- Initial `.ssot.yaml` draft stripped `monotonic: true` incorrectly
+  (substring replace ate leading spaces → `note:` over-indented); caught by
+  re-printing and by the strict checker; manifest rewritten before commit.
+- `context-health` first flagged on-demand skills >200 lines — the Claude
+  200-line/25,000-byte preset applies to *memory* files, not lazy-loaded
+  skills; report corrected to enforce only for root budgets (awareness
+  rows for skills).
+- `check-bundle-fallback.py` flagged one broken relative link in issue
+  0009 (wrong 0003 filename); fixed in the same change.
 
 ## Related
 
