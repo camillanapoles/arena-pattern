@@ -14,6 +14,11 @@ Read this first, every session. (`CLAUDE.md` is a symlink to this file.)
    Before editing a code file: `living-docs read records --cites <PATH>`.
 4. Load the skill for your task from `.agents/skills/` (below) *before*
    authoring anything — the stub routes, `rules/` + `templates/` instruct.
+5. Arm and verify the environment before relying on any tool — confirm
+   `git config core.hooksPath` prints `.githooks` (else run
+   `scripts/bootstrap-living-docs.sh`), then run `scripts/verify-gsd.sh`
+   for the pin-vs-installed matrix; MISSING tools install on demand via
+   the bootstraps, a MISMATCH means stop and re-bootstrap at the pin.
 
 ## Living Docs
 
