@@ -223,3 +223,12 @@ is the sole orchestrator; personas and audit skills never invoke each other.
 [10] [conorbronsdon/agent-skills — context-health SKILL.md (budget presets)](https://github.com/conorbronsdon/agent-skills/blob/main/field-skills/skills/context-health/SKILL.md). Available at: https://github.com/conorbronsdon/agent-skills/blob/main/field-skills/skills/context-health/SKILL.md. Accessed on: 2027-01-01.
 [11] [conorbronsdon/agent-skills — session-management SKILL.md (second-memory design)](https://github.com/conorbronsdon/agent-skills/blob/main/session-management/SKILL.md). Available at: https://github.com/conorbronsdon/agent-skills/blob/main/session-management/SKILL.md. Accessed on: 2027-01-01.
 [12] [conorbronsdon/agent-skills — recover SKILL.md](https://github.com/conorbronsdon/agent-skills/blob/main/recover/SKILL.md). Available at: https://github.com/conorbronsdon/agent-skills/blob/main/recover/SKILL.md. Accessed on: 2027-01-01.
+
+## Addendum (2027-01-01) — open cadence question resolved
+
+The open question "should the weekly repo-health/drift loop be ratified?"
+is resolved: the owner directed "fix all" (2027-01-01) and ADR 0008 carries
+the decision-review addendum adopting `.github/workflows/weekly-health.yml`
+(Mon 07:21 UTC, integrity + Tier-2 heartbeat + advisory reports; drift
+opens one tracking issue). This note's cadence table is otherwise unchanged;
+the loop is no longer manual/on-demand.

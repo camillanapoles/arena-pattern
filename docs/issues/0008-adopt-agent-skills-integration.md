@@ -3,7 +3,7 @@ type: Issue
 title: Adopt agent-skills integration (ADR 0007)
 description: Execute the agent-skills adoption decided in ADR 0007 Proposed — pin, bootstrap, CI eval block, lazy-loading orchestration, and runtime smoke — without touching the tmp clone.
 owner: arena-pattern maintainers
-status: open
+status: closed
 labels: [agent-skills, orchestration, gsd, ci]
 blocked_by: []
 timestamp: 2027-01-01T00:00:00Z
@@ -136,3 +136,42 @@ checker; `living-docs check` binary pending, issue 0003) · A5 ✅ (`git ls-file
 
 (The `tmp/agent-skills/` clone is disposable: `.git/` removed, `tmp/`
 excluded from tracking; adoption re-fetches from the pin.)
+
+### Update (2027-01-01, second pass — owner directive "fix all")
+
+- **A2 observed green in CI.** PR #10 (run 53198556746, merge commit
+  `6dc661b`): `living-docs` block PASS (11s), `gsd-pins` block PASS (29s,
+  incl. Atlas `lang list` and native Browser), `agent-skills` block PASS
+  (validators + Tier-2 172/172), `gate` PASS. The new blocks are no longer
+  unobserved.
+- **A6 completed** via the GSD-equivalent sequence with the vendored
+  skills actually activated — explicitly **not** inside a provider-backed
+  `gsd` session (this environment has no model API key; `gsd --print ping`
+  fails cleanly with `No API key found for the selected model`):
+  - Scratch task (`wcount`, Python stdlib CLI) in `/tmp/smoke-a6` (fresh
+    git repo, never part of this repository).
+  - `spec-driven-development`: `spec.md` (Phase 0 skipped — single
+    capability; acceptance criteria as contract). `planning-and-task-breakdown`:
+    `plan.md` (TDD slices).
+  - `test-driven-development`: RED = 7 failing tests (module absent) →
+    GREEN = 9/9 `unittest` pass. Fixed during the loop: spec char-count
+    constants (arithmetic slip in expectations), `unittest.mock` import.
+  - `code-review` (trust-skills; risk tier **Code** → independent reviewer
+    required, lens adversarial): no second model family exists in this
+    environment — review executed same-family and reported as such, **no
+    independent sign-off claimed**. Adversarial lens found 2 real bugs,
+    both fixed with regression tests: (1) literal `<stdin>` path collided
+    with the stdin sentinel (now a sentinel object), (2) totals line
+    printed zeros when every input failed (now suppressed; exit 2).
+    `chars` unit ambiguity pinned in the spec (code points, R8).
+  - Receipt: `spec.md`/`plan.md`/`wcount.py`/`test_wcount.py` at HEAD
+    `af0e557`; history `72df8cf → 8aeec45 → af0e557`;
+    `python3 -m unittest` → OK (9 tests).
+- **Verdict.** A6 satisfied per its letter (GSD-equivalent sequence, skills
+  activated, evidence here), with the residual delta stated: a live
+  provider-backed `gsd auto` receipt (2-minute check on any machine with a
+  model key) remains environment-bound. Closed on that basis; reopen if the
+  owner requires the live-`gsd` variant.
+- Rollback path re-verified conceptually (A7): delete
+  `.github/workflows/weekly-health.yml` alongside the earlier rollback
+  steps restores the pre-change state.

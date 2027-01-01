@@ -79,3 +79,22 @@ Run the bootstrap scripts on the dev machine, execute A1–A3 exactly as
 written, paste/summarise outputs into this issue's Outcome, then close.
 No code changes are expected; if a step fails, that failure becomes a
 troubleshoot row in the relevant research note in the same change.
+
+### Update (2027-01-01) — CI-observed verification
+
+The PR #10 `gsd-pins` block (run 53198556746, gsd-pins/verify PASS) is an
+honest outside-sandbox observation for the pinned matrix: GSD Core install
+smoke, Pi prefix install + `--version`, Path local install smoke (16
+skills), Atlas prefix install + `--version` + `lang list`, Browser full
+install (native binary present on the runner) + version check, and the
+`verify-gsd` matrix — all green on `ubuntu-latest`. The `living-docs`
+block also passes there (setup + binary verify + `living-docs check`
+green).
+Local (this sandbox, Node v22.22.3): `bootstrap-gsd.sh` installed Core
+1.26.0, Pi 1.24.2, Path 1.7.1 and Atlas 0.1.0-alpha.1 from the pins
+(`verify-gsd.sh`: all OK at pins; Browser wrapper-only/DEGRADED by egress —
+`GSD_ALLOW_BROWSER_WRAPPER=1` prints OK; Living Docs binary still MISSING
+locally). Remaining genuinely outside-sandbox items: Atlas `build` (Node
+>= 24.16), Browser real automation run, Path live milestone loop, and a
+provider-backed `gsd auto` session — all environment/provider-bound, none
+mismatches in pins.

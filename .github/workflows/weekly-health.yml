@@ -1,0 +1,92 @@
+name: weekly-health
+
+# Weekly advisory sweep (ADR 0008 addendum 2027-01-01; research 0011).
+# Read-only except: it may open ONE tracking issue if the committed corpus
+# no longer matches its pin (i.e. someone edited .agents/ without re-vendoring).
+# It never merges, never pushes, never edits. Tier-2 heartbeat + advisory
+# reports land in the job summary; pin freshness vs upstream is informational.
+
+on:
+  schedule:
+    - cron: '21 7 * * 1'   # Mondays 07:21 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Corpus integrity — re-vendor from pins and diff
+        id: integrity
+        run: |
+          git config user.name "weekly-health"
+          git config user.email "weekly-health@localhost"
+          bash scripts/bootstrap-agent-skills.sh >/dev/null
+          bash scripts/bootstrap-trust-skills.sh >/dev/null
+          if git status --porcelain -- .agents | grep .; then
+            echo "drift=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::vendored corpus no longer matches its pin (local edit without re-vendor?):"
+            git status --porcelain -- .agents
+          else
+            echo "drift=false" >> "$GITHUB_OUTPUT"
+            echo "corpus integrity: clean (byte-identical re-vendor)"
+          fi
+          git checkout -- .agents  # restore pristine tree for later steps
+
+      - name: Tier-2 heartbeat (min rank-1 95)
+        run: |
+          echo '## Tier-2 heartbeat' >> "$GITHUB_STEP_SUMMARY"
+          (cd .agents/agent-skills && node scripts/run-evals.js --min-rank1 95) >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Advisory reports (never gate anything)
+        run: |
+          {
+            echo '## Advisory reports'
+            echo '```'
+            python3 scripts/check-bundle-fallback.py docs || true
+            python3 scripts/check-ssot.py || true
+            python3 scripts/report-context-health.py || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Pin freshness vs upstream (informational only)
+        run: |
+          LATEST="$(git ls-remote --tags https://github.com/addyosmani/agent-skills | sed 's#refs/tags/##' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)"
+          PINNED="$(head -n 1 .agents/agent-skills.version)"
+          {
+            echo '## Pin freshness'
+            echo "addyosmani/agent-skills pinned: ${PINNED}; latest upstream tag: ${LATEST}"
+            if [ "$LATEST" != "$PINNED" ]; then
+              echo "NOTE: a newer upstream tag exists — schedule a pin bump review (do not auto-bump)."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open drift issue (only on integrity failure)
+        if: steps.integrity.outputs.drift == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "weekly-health: vendored corpus drifted from its pin ($(date -u +%F))" \
+            --body "The weekly-health sweep re-vendored from the pins and the tree did not match the committed corpus — i.e. \`.agents/\` was edited without re-running the bootstrap, or a pin/corpus pair is inconsistent.
+
+          Reproduce locally:
+
+          \`\`\`bash
+          bash scripts/bootstrap-agent-skills.sh
+          bash scripts/bootstrap-trust-skills.sh
+          git status --porcelain -- .agents
+          \`\`\`
+
+          Restore integrity by committing a fresh bootstrap output (or reverting the edit). This issue is opened by the scheduled workflow; it closes when the integrity step is green."
