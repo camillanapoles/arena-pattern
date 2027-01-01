@@ -1,0 +1,106 @@
+---
+type: ADR
+title: Adopt proportionate-review skills as an advisory layer
+description: Adds the conorbronsdon/agent-skills proportionate-review collection (decision-review, eval-integrity, ssot-check required; code-review, repo-health, context-health recommended; claim-check, recover, skill-creator optional) as a pinned, advisory-only layer; session-management rejected.
+status: Proposed
+tags: [agent-skills, automation, orchestration, ssot, vendoring]
+timestamp: 2027-01-01T00:00:00Z
+---
+
+# 0008. Adopt proportionate-review skills as an advisory layer
+
+## Status
+
+Proposed — recording the evaluated choice for owner ratification; tracked by
+[issue 0009](../issues/0009-adopt-proportionate-review-integration.md). Evidence
+and per-skill judgment in
+[research 0011](../research/0011-proportionate-review-skills-upstream-evaluation.md).
+
+## Context
+
+The arena-pattern template already governs decision memory (Living Docs) and
+execution (GSD), and [ADR 0007](0007-adopt-agent-skills-as-workflow-layer.md)
+(Proposed) adds addyosmani/agent-skills as the phase-content layer. The owner
+asked for the remaining gap to be closed: **proportionate-review / trust
+infrastructure**. The upstream that ships exactly the requested skills is
+`conorbronsdon/agent-skills` (MIT, created 2026-03, pushed 2027-01-01, 11★,
+single maintainer, Python stdlib tools, weekly drift CI on the upstream side).
+It is much smaller and less adopted than addyosmani/agent-skills, so it is
+adopted **advisory-only** — it extends review and audit coverage, it never
+becomes a required gate.
+
+## Decision
+
+Adopt a **pinned, advisory-only** advisory layer vendored from the pinned
+commit (the upstream has no tags):
+
+1. Pin: `.agents/trust-skills.version` (commit SHA + retrieval date; GSD-pin
+   format). Corpus vendored to `.agents/trust-skills/` by a
+   `scripts/bootstrap-trust-skills.sh` (git clone of the pinned commit —
+   release assets/`gh` artifacts are not published); never edited in place;
+   upstream root `AGENTS.md`, hooks and the ClawHub publishing manifest are
+   not copied.
+2. Adoption tiers and roles:
+   - **Required (advisory cadence):** `decision-review` at GSD Path milestone
+     close (ADR review-horizon addendum, appended, historical records intact);
+     `eval-integrity` on eval-harness changes and eval-claiming PRs; `ssot-check`
+     as a changed-only, report-only drift scan of value-copies in
+     docs/README/pins (first run is a one-time `.ssot.yaml` discovery needing
+     owner approval of the manifest).
+   - **Recommended (opt-in cadence):** `code-review` for high-stakes changes
+     only — auth/deps/CI/deploy/credential/publish paths — two independent
+     reviewers from different model families bound to the exact commit
+     (complements, never replaces, `/ship` fan-out); `repo-health` on release/
+     maintenance rounds; `context-health` as a CI advisory byte/line budget
+     report on `AGENTS.md`/`CLAUDE.md` and skill roots.
+   - **Optional (user-invoked):** `claim-check` before publishing numbers;
+     `recover` for worktree/branch hygiene; `skill-creator` when this repo
+     authors its own skill.
+   - **Rejected:** `session-management` — it creates a second memory home
+     (`state/current.md`, `sessions/`, `decisions.md`) outside the bundle,
+     violating the constitution's one-home-per-fact rule and ADR 0005/0006.
+     GSD Pi + the session ritual cover cross-session warmth.
+3. Nothing in this layer is a required status check. Everything emits reports
+   or appended records; automerge remains the only merge automation and stays
+   opt-in. No upstream hooks are wired; no `.ssot.yaml` is written without the
+   owner's explicit approval of its proposed contents.
+4. When ratified, the orchestration contract (AGENTS.md `## Orchestration`)
+   gains exactly three bullets: (a) audits are read-only and advisory,
+   (b) personas/reviewers never outrank the human merger, (c) the
+   addyosmani corpus supplies phase content, this corpus supplies review
+   audits — neither is a router.
+5. Rollback: remove the pin, the bootstrap, the vendored tree and the advisory
+   workflow jobs; revert the AGENTS.md orchestration bullets; the rest of the
+   stack is untouched.
+
+## Alternatives rejected
+
+- **Make ssot-check/code-review required CI gates** — violates fail-open
+  local enforcement (ADR 0002) and gives an 11★ single-maintainer corpus
+  veto power over merges; reports only.
+- **Adopt upstream's `.ssot.yaml` wholesale** — its facts are upstream-specific
+  (podcast sponsorship, benchmark repos); a fresh manifest must be discovered
+  for this repo and approved by the owner.
+- **Adopt `session-management` for cross-session memory** — see Context and
+  the constitution; rejected.
+- **Do nothing** — leaves ADR review horizons unverified, eval-claims
+  unaudited, and prose value-copies (counts, versions, prices) unaudited.
+- **Fold into ADR 0007** — different upstream, different trust class,
+  different cadence; one ADR per expensive-to-reverse choice.
+
+## Consequences
+
+- Positive: decision horizons get closed; eval claims become auditable;
+  numeric drift across docs becomes visible; high-stakes merges gain a
+  second-family review receipt; `AGENTS.md` budget becomes measurable.
+- Negative / risks: second corpus to pin/bump (upstream has no tags →
+  commit-SHA pin, higher operational care); single maintainer (mitigate:
+  vendored snapshot, review diffs like any third-party code, no auto-merge of
+  bumps); ssot-check false positives on intentionally-different values
+  (dated snapshots, targets) → manifest `note:` fields and reviewer judgment;
+  context-health estimates are not proof of truncation → always labelled
+  advisory.
+- Validation: fallback checker green; on ratification, issue 0009 lands S1
+  pin+bootstrap, S2 advisory workflow legs, S3 `.ssot.yaml` discovery
+  proposal (owner-approved), S4 smoke (one decision-review addendum over an
+  existing Accepted ADR, e.g. ADR 0005's review horizon).

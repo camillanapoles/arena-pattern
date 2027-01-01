@@ -13,3 +13,5 @@ also the [general references roll-up](references.md).
 * [0007 — GSD five-project functional map and sequential workflow](0007-gsd-five-project-functional-map-and-sequential-workflow.md) - Accepted
 * [0008 — PR automation with lego blocks and sha256 cache survey](0008-pr-automation-lego-blocks-and-sha256-cache-survey.md) - Accepted
 * [0009 — Start-rules and gate-driven actions audit](0009-start-rules-and-gate-driven-actions-audit.md) - Accepted
+* [0010 — addyosmani/agent-skills upstream evaluation](0010-agent-skills-upstream-evaluation.md) - Accepted
+* [0011 — conorbronsdon/agent-skills evaluation and automatic workflow harness design](0011-proportionate-review-skills-upstream-evaluation.md) - Accepted

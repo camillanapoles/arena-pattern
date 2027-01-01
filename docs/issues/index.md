@@ -5,6 +5,8 @@ Execution slices — discrete units of work that trace back to an ADR or the con
 ## Open
 
 * [0003 — Pending outside-sandbox verifications for pinned binaries](0003-pending-outside-sandbox-verifications-for-pinned-binaries.md) - open
+* [0009 — Adopt proportionate-review advisory layer (ADR 0008)](0009-adopt-proportionate-review-integration.md) - open
+* [0008 — Adopt agent-skills integration (ADR 0007)](0008-adopt-agent-skills-integration.md) - open
 
 ## Closed
 
