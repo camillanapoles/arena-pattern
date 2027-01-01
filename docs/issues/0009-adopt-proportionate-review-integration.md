@@ -2,7 +2,7 @@
 type: Issue
 title: Adopt proportionate-review advisory layer (conorbronsdon/agent-skills)
 description: Pin, vendor and wire the proportionate-review advisory layer per ADR 0008 — required (decision-review, eval-integrity, ssot-check), recommended (code-review, repo-health, context-health), optional (claim-check, recover, skill-creator); session-management rejected.
-status: Open
+status: closed
 tags: [agent-skills, automation, orchestration, ssot]
 timestamp: 2027-01-01T01:00:00Z
 ---
