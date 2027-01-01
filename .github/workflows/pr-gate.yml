@@ -82,7 +82,9 @@ jobs:
   gate:
     name: gate
     needs: [plan, living-docs, gsd]
-    if: always()
+    # A plan cancelled by concurrency supersession must not flicker the
+    # verdict comment to FAIL — the surviving run owns the comment.
+    if: always() && needs.plan.result != 'cancelled'
     runs-on: ubuntu-latest
     permissions:
       contents: read
