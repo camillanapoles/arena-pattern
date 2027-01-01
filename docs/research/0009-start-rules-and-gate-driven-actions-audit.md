@@ -52,6 +52,14 @@ all six libraries, and the advisory bundle fallback check.
   with a fresh payload — never merge around the gate by hand. The debug
   line was diagnostic scaffolding and removed in the same follow-up.
 
+- Symptom: when a `labeled` run superseded the `opened` run on PR #8,
+  concurrency cancelled the older run, yet its gate job (`always()`)
+  still executed and posted a FAIL verdict before dying, flickering the
+  single comment red until the surviving run rewrote it green. Fix:
+  the gate now stands down when the plan itself was cancelled — the
+  surviving run owns the comment. Lesson recorded: `always()` verdict
+  jobs must distinguish "cancelled because superseded" from "failed".
+
 ## Implications
 
 Start rules and actions need no new machinery — only the ritual step
