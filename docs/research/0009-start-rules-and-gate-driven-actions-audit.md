@@ -37,6 +37,21 @@ all six libraries, and the advisory bundle fallback check.
 | Push-to-main path preserved — the two long-standing workflows are thin callers of the same blocks on every `main` push, keeping the `check` and `verify` job names and rebuilding the trusted cache blocks from green runs. | Caller workflows parse; phase-6 runs | high |
 | Stack exercised continuously from the audited rules — full bootstrap exit 0; matrix shows Core, Pi, Path, Atlas installed at pins, Browser DEGRADED only by sandbox egress (wrapper allowed by env for the local read), Living Docs binary MISSING only by the same egress class; both states are the documented CI-proven channels. | Bootstrap log; verify matrix, 2026-12-29 | high |
 
+## Troubleshoot logged
+
+- Symptom: on PR #7 the `automerge` job skipped across four consecutive
+  runs (labeled and synchronize events alike) although every condition
+  input verified correct — draft false, same-repo head, and the
+  `automerge` label present (confirmed via the pulls API, and in-run via
+  a temporary debug line in the gate comment printing the payload). The
+  fifth run (a fresh synchronize push) evaluated the same unchanged
+  condition true and merged by bot. Root cause not isolated; event
+  payload label staleness after a rapid label remove/re-add sequence is
+  the leading suspect. Practical rule recorded: if `automerge` skips
+  with the label verifiably present, push any new commit to re-evaluate
+  with a fresh payload — never merge around the gate by hand. The debug
+  line was diagnostic scaffolding and removed in the same follow-up.
+
 ## Implications
 
 Start rules and actions need no new machinery — only the ritual step
